@@ -10651,7 +10651,7 @@ function renderRetentionSection() {
   ]);
 
   retentionCard.innerHTML = `
-    ${acquisitionStoryHeader(ref.retentionEstimated ? '12-Month Rolling Retention — Estimate' : '12-Month Rolling Retention', fmt(ref.retentionRate, 'percent'), ref.retentionEstimated ? 'RECONSTRUCTED 12-MONTH RETENTION ESTIMATE' : '12-MONTH ROLLING RETENTION', retentionCopy, retentionControls)}
+    ${acquisitionStoryHeader(ref.retentionEstimated ? '12-Month Rolling Retention — Estimate' : '12-Month Rolling Retention', fmt(ref.retentionRate, 'percent'), ref.retentionEstimated ? '12-MONTH RETENTION ESTIMATE' : '12-MONTH ROLLING RETENTION', retentionCopy, retentionControls)}
     ${retentionKpis}
     ${genericChart(retentionRows, 'retentionRate', retentionPref, 'percent')}
   `;
