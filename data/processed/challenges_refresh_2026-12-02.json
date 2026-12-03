@@ -1,0 +1,33 @@
+{
+  "source": "data/raw/ghin/2026-12-02/challenges_2026-12-02.csv",
+  "sha256": "ec4a99d1d5ba7d45e54d00da41780d39746a7ee26a944d7ccaf2576f2828544a",
+  "rows": 2230,
+  "datasets": {
+    "ghin_challenges": 1160,
+    "challenge_course_names": 1068
+  },
+  "excluded": {
+    "notVerifiedAga": 19,
+    "deleted": 145,
+    "explicitTest": 1
+  },
+  "eligibleChallenges": 995,
+  "uniqueChallengeIds": 995,
+  "lookupDiagnosticDuplicateRowsCollapsed": 53,
+  "missingCourseNames": 0,
+  "snapshotStatusCounts": {
+    "completed": 945,
+    "active": 47,
+    "upcoming": 3
+  },
+  "totals": {
+    "golfers": 50842,
+    "ranked": 18159,
+    "scores": 157829
+  },
+  "courses": 781,
+  "participatingAgas": 37,
+  "startsYtd": 793,
+  "startsNovember": 4,
+  "published": false
+}

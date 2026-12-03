@@ -2,28 +2,28 @@
   "summary": [
     {
       "label": "Golfers Analyzed",
-      "valueDisplay": "827,529",
-      "subDisplay": "November 2, 2026"
+      "valueDisplay": "833,527",
+      "subDisplay": "December 2, 2026"
     },
     {
       "label": "Active Today",
-      "valueDisplay": "550,660",
-      "subDisplay": "November 2, 2026"
+      "valueDisplay": "554,672",
+      "subDisplay": "December 2, 2026"
     },
     {
       "label": "Inactive Today",
-      "valueDisplay": "276,869",
-      "subDisplay": "November 2, 2026"
+      "valueDisplay": "278,855",
+      "subDisplay": "December 2, 2026"
     },
     {
       "label": "Active Beyond 13 Months",
-      "valueDisplay": "69.5%",
-      "subDisplay": "2022–2024 eligible cohorts"
+      "valueDisplay": "69.6%",
+      "subDisplay": "2022\u20132024 eligible cohorts"
     },
     {
       "label": "Active Beyond 25 Months",
-      "valueDisplay": "59.8%",
-      "subDisplay": "2022–2023 eligible cohorts"
+      "valueDisplay": "59.9%",
+      "subDisplay": "2022\u20132023 eligible cohorts"
     },
     {
       "label": "Active Beyond 37 Months",
@@ -36,24 +36,24 @@
       "yearDisplay": "2026",
       "activeDisplay": "98.8%",
       "inactiveDisplay": "1.2%",
-      "totalDisplay": "171K"
+      "totalDisplay": "177K"
     },
     {
       "yearDisplay": "2025",
-      "activeDisplay": "76.5%",
-      "inactiveDisplay": "23.5%",
+      "activeDisplay": "75.8%",
+      "inactiveDisplay": "24.2%",
       "totalDisplay": "185K"
     },
     {
       "yearDisplay": "2024",
-      "activeDisplay": "55.9%",
-      "inactiveDisplay": "44.1%",
+      "activeDisplay": "55.7%",
+      "inactiveDisplay": "44.3%",
       "totalDisplay": "171K"
     },
     {
       "yearDisplay": "2023",
-      "activeDisplay": "55.6%",
-      "inactiveDisplay": "44.4%",
+      "activeDisplay": "55.5%",
+      "inactiveDisplay": "44.5%",
       "totalDisplay": "197K"
     },
     {
@@ -66,43 +66,43 @@
   "cohorts": [
     {
       "yearDisplay": "2022",
-      "createdDisplay": "103,852",
-      "activeTodayDisplay": "35,439",
+      "createdDisplay": "103,849",
+      "activeTodayDisplay": "35,380",
       "activeRateDisplay": "34.1%",
       "comparisonHeader": "vs Prior",
       "color": "#14395f",
       "milestones": [
         {
           "label": "Created",
-          "golfersDisplay": "103,852",
+          "golfersDisplay": "103,849",
           "percentDisplay": "100.0%",
-          "deltaDisplay": "—",
+          "deltaDisplay": "\u2014",
           "deltaClass": "neutral"
         },
         {
           "label": "Active Beyond 13 Months",
-          "golfersDisplay": "59,430",
-          "percentDisplay": "57.2%",
-          "deltaDisplay": "—",
+          "golfersDisplay": "59,459",
+          "percentDisplay": "57.3%",
+          "deltaDisplay": "\u2014",
           "deltaClass": "neutral"
         },
         {
           "label": "Active Beyond 25 Months",
-          "golfersDisplay": "51,086",
+          "golfersDisplay": "51,120",
           "percentDisplay": "49.2%",
-          "deltaDisplay": "—",
+          "deltaDisplay": "\u2014",
           "deltaClass": "neutral"
         },
         {
           "label": "Active Beyond 37 Months",
-          "golfersDisplay": "42,543",
+          "golfersDisplay": "42,593",
           "percentDisplay": "41.0%",
-          "deltaDisplay": "—",
+          "deltaDisplay": "\u2014",
           "deltaClass": "neutral"
         }
       ],
       "survivalCurve": {
-        "points": "70,30 366.7,161.2 663.3,185.8 960,211",
+        "points": "70,30 366.7,161.1 663.3,185.7 960,210.9",
         "dots": [
           {
             "cx": "70",
@@ -110,31 +110,31 @@
           },
           {
             "cx": "366.7",
-            "cy": "161.2"
+            "cy": "161.1"
           },
           {
             "cx": "663.3",
-            "cy": "185.8"
+            "cy": "185.7"
           },
           {
             "cx": "960",
-            "cy": "211"
+            "cy": "210.9"
           }
         ],
         "valueLabels": [
           {
             "x": "366.7",
-            "y": "147.2",
+            "y": "147.1",
             "milestoneIndex": 1
           },
           {
             "x": "663.3",
-            "y": "171.8",
+            "y": "171.7",
             "milestoneIndex": 2
           },
           {
             "x": "960",
-            "y": "197",
+            "y": "196.9",
             "milestoneIndex": 3
           }
         ]
@@ -142,29 +142,29 @@
     },
     {
       "yearDisplay": "2023",
-      "createdDisplay": "197,381",
-      "activeTodayDisplay": "109,671",
-      "activeRateDisplay": "55.6%",
+      "createdDisplay": "197,379",
+      "activeTodayDisplay": "109,449",
+      "activeRateDisplay": "55.5%",
       "comparisonHeader": "vs 2022",
       "color": "#d85a32",
       "milestones": [
         {
           "label": "Created",
-          "golfersDisplay": "197,381",
+          "golfersDisplay": "197,379",
           "percentDisplay": "100.0%",
-          "deltaDisplay": "—",
+          "deltaDisplay": "\u2014",
           "deltaClass": "neutral"
         },
         {
           "label": "Active Beyond 13 Months",
-          "golfersDisplay": "151,841",
+          "golfersDisplay": "151,871",
           "percentDisplay": "76.9%",
           "deltaDisplay": "+19.7 pts",
           "deltaClass": "positive"
         },
         {
           "label": "Active Beyond 25 Months",
-          "golfersDisplay": "129,113",
+          "golfersDisplay": "129,177",
           "percentDisplay": "65.4%",
           "deltaDisplay": "+16.2 pts",
           "deltaClass": "positive"
@@ -178,7 +178,7 @@
         }
       ],
       "survivalCurve": {
-        "points": "70,30 366.7,100.8 663.3,136.1",
+        "points": "70,30 366.7,100.7 663.3,136",
         "dots": [
           {
             "cx": "70",
@@ -186,22 +186,22 @@
           },
           {
             "cx": "366.7",
-            "cy": "100.8"
+            "cy": "100.7"
           },
           {
             "cx": "663.3",
-            "cy": "136.1"
+            "cy": "136"
           }
         ],
         "valueLabels": [
           {
             "x": "366.7",
-            "y": "86.8",
+            "y": "86.7",
             "milestoneIndex": 1
           },
           {
             "x": "663.3",
-            "y": "122.1",
+            "y": "122",
             "milestoneIndex": 2
           }
         ]
@@ -210,8 +210,8 @@
     {
       "yearDisplay": "2024",
       "createdDisplay": "170,836",
-      "activeTodayDisplay": "95,581",
-      "activeRateDisplay": "55.9%",
+      "activeTodayDisplay": "95,194",
+      "activeRateDisplay": "55.7%",
       "comparisonHeader": "vs 2023",
       "color": "#188552",
       "milestones": [
@@ -219,13 +219,13 @@
           "label": "Created",
           "golfersDisplay": "170,836",
           "percentDisplay": "100.0%",
-          "deltaDisplay": "—",
+          "deltaDisplay": "\u2014",
           "deltaClass": "neutral"
         },
         {
           "label": "Active Beyond 13 Months",
-          "golfersDisplay": "117,047",
-          "percentDisplay": "68.5%",
+          "golfersDisplay": "117,114",
+          "percentDisplay": "68.6%",
           "deltaDisplay": "-8.4 pts",
           "deltaClass": "negative"
         },
@@ -245,7 +245,7 @@
         }
       ],
       "survivalCurve": {
-        "points": "70,30 366.7,126.6",
+        "points": "70,30 366.7,126.4",
         "dots": [
           {
             "cx": "70",
@@ -253,13 +253,13 @@
           },
           {
             "cx": "366.7",
-            "cy": "126.6"
+            "cy": "126.4"
           }
         ],
         "valueLabels": [
           {
             "x": "366.7",
-            "y": "112.6",
+            "y": "112.4",
             "milestoneIndex": 1
           }
         ]

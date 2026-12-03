@@ -1,16 +1,17 @@
 {
   "metadata": {
     "schemaVersion": 1,
-    "status": "October activity and cumulative distributions refreshed",
-    "source": "Preserved historical series; November 2 GHIN database export for October activity and cumulative timing/current-association candidate distributions.",
-    "allMonthlyActivityThrough": "2026-10-31",
-    "cumulativeActivityThrough": "2026-10-31"
+    "status": "Through November 2026",
+    "source": "Saved history plus November-only monthly Trials export; cumulative event counts rolled forward across disjoint months; current cohorts/pools observed December 2.",
+    "allMonthlyActivityThrough": "2026-11-30",
+    "cumulativeActivityThrough": "2026-11-30",
+    "monthlyTimingSource": "Monthly conversion timing backfill June2024\u2013November2026, extracted December2; source signup records, calendar days from actual trial activation"
   },
   "overview": {
-    "signups": 158480,
-    "activeTrials": 58622,
-    "conversions": 81339,
-    "conversionRate": 0.5132445734477536,
+    "signups": 169723,
+    "activeTrials": 162571,
+    "conversions": 85087,
+    "conversionRate": 0.5013286354825215,
     "campaigns": [
       {
         "label": "Spring Trial Push",
@@ -53,16 +54,16 @@
     ]
   },
   "summary": {
-    "totalTrialsCreated": 158480,
-    "trialConversions": 81339,
-    "conversionRate": 0.5132445734477536,
-    "activeTrialGolfers": null,
-    "inactiveTrialGolfers": null,
-    "period": "January–October",
-    "sourceNote": "Preserved January–September calendar activity plus October database events. Activity ratio, not a creation-cohort conversion rate."
+    "totalTrialsCreated": 169723,
+    "trialConversions": 85087,
+    "conversionRate": 0.5013286354825215,
+    "activeTrialGolfers": 162571,
+    "inactiveTrialGolfers": 105856,
+    "period": "January\u2013November",
+    "sourceNote": "Saved January\u2013October activity plus November database events; activity ratio, not creation-cohort conversion rate."
   },
   "gcSummary": {
-    "trialConversions": 65838
+    "trialConversions": 68826
   },
   "gcHistoricalSnapshots": [
     {
@@ -242,6 +243,11 @@
       "label": "Oct",
       "conversions": 4199,
       "source": "November 2 database export; October signup events matched to one same-day non-test, nontrial membership candidate in approved GC clubs."
+    },
+    {
+      "label": "Nov",
+      "conversions": 2988,
+      "source": "December 2 monthly database bundle, November events. GC = unique golfer/signup-day events with exactly one same-day candidate in approved GC clubs; candidate match does not verify payment."
     }
   ],
   "gcAnnualTotals": [
@@ -262,13 +268,13 @@
     },
     {
       "year": 2025,
-      "period": "Jan-October YTD",
-      "trialConversions": 64876
+      "period": "Jan-November YTD",
+      "trialConversions": 67401
     },
     {
       "year": 2026,
-      "period": "Jan-October YTD",
-      "trialConversions": 65838
+      "period": "Jan-November YTD",
+      "trialConversions": 68826
     }
   ],
   "yearlyTotals": [
@@ -290,13 +296,13 @@
     },
     {
       "year": 2026,
-      "period": "January–October",
-      "totalTrialsCreated": 158480,
-      "trialConversions": 81339,
-      "conversionRate": 0.5132445734477536,
-      "activeTrialGolfers": null,
-      "inactiveTrialGolfers": null,
-      "sourceNote": "Preserved January–September calendar activity plus October database events. Activity ratio, not a creation-cohort conversion rate."
+      "period": "January\u2013November",
+      "totalTrialsCreated": 169723,
+      "trialConversions": 85087,
+      "conversionRate": 0.5013286354825215,
+      "activeTrialGolfers": 162571,
+      "inactiveTrialGolfers": 105856,
+      "sourceNote": "Saved January\u2013October activity plus November database events; activity ratio, not creation-cohort conversion rate."
     }
   ],
   "monthly": [
@@ -359,199 +365,205 @@
       "trials": 12665,
       "conversions": 5076,
       "source": "November 2 database export; October Trial record created / Sign-up recorded events"
+    },
+    {
+      "label": "Nov",
+      "trials": 11243,
+      "conversions": 3748,
+      "source": "December 2 monthly database bundle, November events. GC = unique golfer/signup-day events with exactly one same-day candidate in approved GC clubs; candidate match does not verify payment."
     }
   ],
   "conversionBuckets": [
     {
       "label": "First day",
-      "count": 80924,
-      "pct": 0.4032750776161501
+      "count": 82565,
+      "pct": 0.4039087151138615
     },
     {
       "label": "Next day",
-      "count": 11127,
-      "pct": 0.05545007400319933
+      "count": 11311,
+      "pct": 0.055333512706993125
     },
     {
       "label": "First week",
-      "count": 19774,
-      "pct": 0.09854136454922832
+      "count": 20136,
+      "pct": 0.09850549127999413
     },
     {
       "label": "First month",
-      "count": 29948,
-      "pct": 0.14924227700618437
+      "count": 30354,
+      "pct": 0.14849203825550963
     },
     {
       "label": "Beyond 1 month",
-      "count": 58894,
-      "pct": 0.2934912068252378
+      "count": 60049,
+      "pct": 0.2937602426436416
     }
   ],
   "agaConversions": [
     {
       "name": "Texas Golf Association",
-      "count": 17453
+      "count": 17922
     },
     {
       "name": "Florida State Golf Association",
-      "count": 15030
+      "count": 15580
     },
     {
       "name": "Carolinas Golf Association",
-      "count": 13647
+      "count": 13988
     },
     {
       "name": "Metropolitan Golf Association",
-      "count": 9466
+      "count": 9585
     },
     {
       "name": "Southern California Golf Association",
-      "count": 8808
+      "count": 9112
     },
     {
       "name": "Mass Golf",
-      "count": 7877
+      "count": 7937
     },
     {
       "name": "GAP",
-      "count": 7411
+      "count": 7499
     },
     {
       "name": "Georgia State Golf Association",
-      "count": 7323
+      "count": 7466
     },
     {
       "name": "Golf Association of Michigan",
-      "count": 6790
+      "count": 6824
     },
     {
       "name": "Colorado Golf Association",
-      "count": 5425
+      "count": 5488
     },
     {
       "name": "Northern California Golf Association",
-      "count": 4697
+      "count": 4815
     },
     {
       "name": "Arizona Golf Association",
-      "count": 4593
+      "count": 4774
     },
     {
       "name": "Virginia State Golf Association",
-      "count": 4572
+      "count": 4645
     },
     {
       "name": "Washington Golf",
-      "count": 4270
+      "count": 4338
     },
     {
       "name": "Tennessee Golf Association",
-      "count": 4067
+      "count": 4147
     },
     {
       "name": "Minnesota Golf Association",
-      "count": 3744
+      "count": 3756
     },
     {
       "name": "Maryland State Golf Association",
-      "count": 3638
+      "count": 3695
     },
     {
       "name": "Chicago District Golf Association",
-      "count": 3576
+      "count": 3619
     },
     {
       "name": "New Jersey Golf",
-      "count": 3320
+      "count": 3352
     },
     {
       "name": "Utah Golf Association",
-      "count": 3017
+      "count": 3062
     },
     {
       "name": "Alabama Golf Association",
-      "count": 2932
-    },
-    {
-      "name": "Northern Ohio Golf Association",
-      "count": 2856
+      "count": 2991
     },
     {
       "name": "Western Pennsylvania Golf Association",
-      "count": 2848
+      "count": 2873
+    },
+    {
+      "name": "Northern Ohio Golf Association",
+      "count": 2872
     },
     {
       "name": "New York State Golf Association",
-      "count": 2734
+      "count": 2744
     },
     {
       "name": "Oregon Golf Association",
-      "count": 2612
-    },
-    {
-      "name": "Wisconsin State Golf Association",
-      "count": 2466
+      "count": 2650
     },
     {
       "name": "Central Links Golf",
-      "count": 2463
+      "count": 2485
+    },
+    {
+      "name": "Wisconsin State Golf Association",
+      "count": 2482
     },
     {
       "name": "Metropolitan Amateur Golf Association",
-      "count": 2364
+      "count": 2393
     },
     {
       "name": "Indiana Golf Association",
-      "count": 2146
+      "count": 2165
     },
     {
       "name": "Kentucky Golf Association",
-      "count": 2033
+      "count": 2053
     },
     {
       "name": "Ohio Golf Association",
-      "count": 2020
+      "count": 2034
     },
     {
       "name": "Iowa Golf Association",
-      "count": 1995
+      "count": 2002
     },
     {
       "name": "Louisiana Golf Association",
-      "count": 1945
-    },
-    {
-      "name": "Connecticut State Golf Association",
-      "count": 1884
+      "count": 1994
     },
     {
       "name": "Oklahoma Golf Association",
-      "count": 1872
+      "count": 1907
+    },
+    {
+      "name": "Connecticut State Golf Association",
+      "count": 1899
     },
     {
       "name": "Nebraska Golf Association",
-      "count": 1693
+      "count": 1705
     },
     {
       "name": "Greater Cincinnati Golf Association",
-      "count": 1605
+      "count": 1615
     },
     {
       "name": "Nevada Golf",
-      "count": 1505
+      "count": 1542
     },
     {
       "name": "Idaho Golf Association",
-      "count": 1482
+      "count": 1493
     },
     {
       "name": "New Hampshire Golf",
-      "count": 1375
+      "count": 1388
     },
     {
       "name": "Arkansas State Golf Association",
-      "count": 1233
+      "count": 1258
     },
     {
       "name": "Montana State Golf Association",
@@ -559,47 +571,47 @@
     },
     {
       "name": "Maine Golf",
-      "count": 948
+      "count": 955
     },
     {
       "name": "Mississippi Golf Association",
-      "count": 913
+      "count": 931
     },
     {
       "name": "Missouri Golf Association",
-      "count": 909
+      "count": 921
     },
     {
       "name": "Sun Country Amateur Golf Association",
-      "count": 783
+      "count": 796
     },
     {
       "name": "South Dakota Golf Association",
-      "count": 766
+      "count": 770
     },
     {
       "name": "Hawaii State Golf Association",
-      "count": 739
+      "count": 766
     },
     {
       "name": "Rhode Island Golf Association",
-      "count": 737
+      "count": 743
     },
     {
       "name": "Rochester District Golf Association",
-      "count": 708
+      "count": 713
     },
     {
       "name": "North Dakota Golf Association",
-      "count": 665
+      "count": 667
     },
     {
       "name": "Wyoming State / Colorado GA",
-      "count": 516
+      "count": 517
     },
     {
       "name": "Miami Valley Golf",
-      "count": 507
+      "count": 512
     },
     {
       "name": "Vermont Golf Association",
@@ -607,11 +619,47 @@
     },
     {
       "name": "West Virginia Golf Association",
-      "count": 447
+      "count": 450
     },
     {
       "name": "Alaska / WA Golf GA",
-      "count": 186
+      "count": 189
+    },
+    {
+      "name": "Federacion Mexicana de Golf",
+      "count": 18
+    },
+    {
+      "name": "Dominican Golf Federation",
+      "count": 13
+    },
+    {
+      "name": "Golf PR",
+      "count": 8
+    },
+    {
+      "name": "Golf Association of Hong Kong, China Ltd",
+      "count": 6
+    },
+    {
+      "name": "Emirates Golf Federation",
+      "count": 5
+    },
+    {
+      "name": "Indian Golf Union",
+      "count": 4
+    },
+    {
+      "name": "Asociacion de Golf de Panama",
+      "count": 4
+    },
+    {
+      "name": "Saudi Golf Federation",
+      "count": 2
+    },
+    {
+      "name": "ANAGOLF",
+      "count": 1
     }
   ],
   "gcSourceNotes": {
@@ -630,7 +678,7 @@
       "conversionRate": 0.5097,
       "activeTrialGolfers": 58622,
       "inactiveTrialGolfers": 27453,
-      "period": "January–August",
+      "period": "January\u2013August",
       "sourceNote": "Existing Yearly Statistics export through August. Conversion total differs from monthly activity sum; preserve until a refreshed matching summary is supplied."
     }
   },
@@ -674,7 +722,7 @@
       "matched_events_with_membership_club_association_difference": 0
     },
     "limitations": [
-      "January–September history preserved.",
+      "January\u2013September history preserved.",
       "GC destination attribution is a unique same-day candidate, not verified payment.",
       "Timing is raw conversion rows; destination associations count distinct golfer/signup-day events.",
       "Association attribution uses current destination club affiliation, not historical affiliation.",
@@ -781,7 +829,7 @@
         "match_status": "One same-day candidate",
         "association_id": 118,
         "unique_golfers": 7,
-        "association_name": "Federacion Salvadoreña de Golf",
+        "association_name": "Federacion Salvadore\u00f1a de Golf",
         "conversion_records": 7,
         "association_resolution": "Resolved current club association"
       },
@@ -797,7 +845,7 @@
         "match_status": "One same-day candidate",
         "association_id": 120,
         "unique_golfers": 3,
-        "association_name": "Asociación Deportiva Nacional de Golf de Guatemala",
+        "association_name": "Asociaci\u00f3n Deportiva Nacional de Golf de Guatemala",
         "conversion_records": 3,
         "association_resolution": "Resolved current club association"
       },
@@ -942,6 +990,1025 @@
         "2024 and 2025 yearly figures remain their historical Tableau summaries; no YoY badges are shown.",
         "Historical timing and AGA distributions remain through August.",
         "The cause of the old Yearly Statistics vs monthly-series mismatch is not established by these aggregate files."
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "sourceSha256": "df860f7e867a5809df5afbde4eb520db9085c956c3156b7b509f5a0eaf2a2127",
+      "novemberCreated": 11243,
+      "novemberConversions": 3748,
+      "novemberGCCandidates": 2988,
+      "reconciliation": {
+        "timing_bucket_records": 3748,
+        "raw_conversion_records": 3748,
+        "timing_exception_records": 0,
+        "destination_group_records": 3748,
+        "timing_classified_records": 3748,
+        "unmatched_conversion_events": 196,
+        "actual_earliest_conversion_at": "2026-11-01T00:05:24.182143",
+        "earliest_finite_conversion_at": "2026-11-01T00:05:24.182143",
+        "timing_exception_group_records": 0,
+        "conversion_events_before_matching": 3748,
+        "conversion_records_with_golfer_id": 3748,
+        "uniquely_matched_conversion_events": 3529,
+        "conversion_records_missing_golfer_id": 0,
+        "earliest_destination_conversion_date": "2026-11-01",
+        "multiple_candidate_conversion_events": 23,
+        "duplicate_golfer_day_records_collapsed": 0,
+        "matched_events_with_association_lookup_issue": 0,
+        "matched_events_with_membership_club_association_difference": 0
+      }
+    }
+  ],
+  "monthlyConversionTiming": [
+    {
+      "month": "2024-06-01",
+      "total": 6804,
+      "valid": 6804,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 5177,
+          "share": 0.7608759553203998
+        },
+        {
+          "order": 2,
+          "count": 531,
+          "share": 0.07804232804232804
+        },
+        {
+          "order": 3,
+          "count": 738,
+          "share": 0.10846560846560846
+        },
+        {
+          "order": 4,
+          "count": 358,
+          "share": 0.05261610817166373
+        },
+        {
+          "order": 5,
+          "count": 0,
+          "share": 0.0
+        }
+      ]
+    },
+    {
+      "month": "2024-07-01",
+      "total": 9406,
+      "valid": 9406,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 6116,
+          "share": 0.6502232617478205
+        },
+        {
+          "order": 2,
+          "count": 562,
+          "share": 0.059749096321496914
+        },
+        {
+          "order": 3,
+          "count": 1030,
+          "share": 0.10950457155007443
+        },
+        {
+          "order": 4,
+          "count": 1373,
+          "share": 0.1459706570274293
+        },
+        {
+          "order": 5,
+          "count": 325,
+          "share": 0.034552413353178824
+        }
+      ]
+    },
+    {
+      "month": "2024-08-01",
+      "total": 8046,
+      "valid": 8046,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 4686,
+          "share": 0.5824011931394482
+        },
+        {
+          "order": 2,
+          "count": 491,
+          "share": 0.06102411135968183
+        },
+        {
+          "order": 3,
+          "count": 730,
+          "share": 0.09072831220482228
+        },
+        {
+          "order": 4,
+          "count": 1167,
+          "share": 0.14504101416853094
+        },
+        {
+          "order": 5,
+          "count": 972,
+          "share": 0.12080536912751678
+        }
+      ]
+    },
+    {
+      "month": "2024-09-01",
+      "total": 5668,
+      "valid": 5668,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 3094,
+          "share": 0.5458715596330275
+        },
+        {
+          "order": 2,
+          "count": 359,
+          "share": 0.06333803810868031
+        },
+        {
+          "order": 3,
+          "count": 544,
+          "share": 0.09597741707833451
+        },
+        {
+          "order": 4,
+          "count": 805,
+          "share": 0.14202540578687367
+        },
+        {
+          "order": 5,
+          "count": 866,
+          "share": 0.152787579393084
+        }
+      ]
+    },
+    {
+      "month": "2024-10-01",
+      "total": 3617,
+      "valid": 3617,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 1712,
+          "share": 0.4733204312966547
+        },
+        {
+          "order": 2,
+          "count": 225,
+          "share": 0.06220624827204866
+        },
+        {
+          "order": 3,
+          "count": 368,
+          "share": 0.10174177495161736
+        },
+        {
+          "order": 4,
+          "count": 604,
+          "share": 0.16698921758363283
+        },
+        {
+          "order": 5,
+          "count": 708,
+          "share": 0.19574232789604645
+        }
+      ]
+    },
+    {
+      "month": "2024-11-01",
+      "total": 2213,
+      "valid": 2213,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 994,
+          "share": 0.4491640307275192
+        },
+        {
+          "order": 2,
+          "count": 134,
+          "share": 0.0605512878445549
+        },
+        {
+          "order": 3,
+          "count": 208,
+          "share": 0.09399005874378671
+        },
+        {
+          "order": 4,
+          "count": 326,
+          "share": 0.1473113420695888
+        },
+        {
+          "order": 5,
+          "count": 551,
+          "share": 0.24898328061455038
+        }
+      ]
+    },
+    {
+      "month": "2024-12-01",
+      "total": 1835,
+      "valid": 1835,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 791,
+          "share": 0.4310626702997275
+        },
+        {
+          "order": 2,
+          "count": 96,
+          "share": 0.05231607629427793
+        },
+        {
+          "order": 3,
+          "count": 147,
+          "share": 0.08010899182561308
+        },
+        {
+          "order": 4,
+          "count": 253,
+          "share": 0.13787465940054497
+        },
+        {
+          "order": 5,
+          "count": 548,
+          "share": 0.29863760217983654
+        }
+      ]
+    },
+    {
+      "month": "2025-01-01",
+      "total": 2772,
+      "valid": 2772,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 1175,
+          "share": 0.42388167388167386
+        },
+        {
+          "order": 2,
+          "count": 142,
+          "share": 0.051226551226551224
+        },
+        {
+          "order": 3,
+          "count": 269,
+          "share": 0.09704184704184704
+        },
+        {
+          "order": 4,
+          "count": 327,
+          "share": 0.11796536796536797
+        },
+        {
+          "order": 5,
+          "count": 859,
+          "share": 0.3098845598845599
+        }
+      ]
+    },
+    {
+      "month": "2025-02-01",
+      "total": 3259,
+      "valid": 3259,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 1401,
+          "share": 0.42988646824179194
+        },
+        {
+          "order": 2,
+          "count": 202,
+          "share": 0.06198220312979442
+        },
+        {
+          "order": 3,
+          "count": 318,
+          "share": 0.09757594354096348
+        },
+        {
+          "order": 4,
+          "count": 363,
+          "share": 0.11138386007977907
+        },
+        {
+          "order": 5,
+          "count": 975,
+          "share": 0.2991715250076711
+        }
+      ]
+    },
+    {
+      "month": "2025-03-01",
+      "total": 6481,
+      "valid": 6481,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 2827,
+          "share": 0.4361981175744484
+        },
+        {
+          "order": 2,
+          "count": 399,
+          "share": 0.06156457336830736
+        },
+        {
+          "order": 3,
+          "count": 591,
+          "share": 0.09118963122974849
+        },
+        {
+          "order": 4,
+          "count": 782,
+          "share": 0.12066039191482796
+        },
+        {
+          "order": 5,
+          "count": 1882,
+          "share": 0.2903872859126678
+        }
+      ]
+    },
+    {
+      "month": "2025-04-01",
+      "total": 8934,
+      "valid": 8934,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 3467,
+          "share": 0.38806805462278937
+        },
+        {
+          "order": 2,
+          "count": 595,
+          "share": 0.06659950749944034
+        },
+        {
+          "order": 3,
+          "count": 1067,
+          "share": 0.11943138571748377
+        },
+        {
+          "order": 4,
+          "count": 1401,
+          "share": 0.15681665547347212
+        },
+        {
+          "order": 5,
+          "count": 2404,
+          "share": 0.26908439668681444
+        }
+      ]
+    },
+    {
+      "month": "2025-05-01",
+      "total": 11071,
+      "valid": 11071,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 4477,
+          "share": 0.40438984734892963
+        },
+        {
+          "order": 2,
+          "count": 582,
+          "share": 0.05256977689458947
+        },
+        {
+          "order": 3,
+          "count": 1124,
+          "share": 0.10152651070364015
+        },
+        {
+          "order": 4,
+          "count": 2075,
+          "share": 0.187426610062325
+        },
+        {
+          "order": 5,
+          "count": 2813,
+          "share": 0.25408725499051577
+        }
+      ]
+    },
+    {
+      "month": "2025-06-01",
+      "total": 13394,
+      "valid": 13394,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 5474,
+          "share": 0.4086904584142153
+        },
+        {
+          "order": 2,
+          "count": 740,
+          "share": 0.055248618784530384
+        },
+        {
+          "order": 3,
+          "count": 1468,
+          "share": 0.10960131402120353
+        },
+        {
+          "order": 4,
+          "count": 2202,
+          "share": 0.1644019710318053
+        },
+        {
+          "order": 5,
+          "count": 3510,
+          "share": 0.2620576377482455
+        }
+      ]
+    },
+    {
+      "month": "2025-07-01",
+      "total": 11712,
+      "valid": 11712,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 4403,
+          "share": 0.3759392076502732
+        },
+        {
+          "order": 2,
+          "count": 662,
+          "share": 0.05652322404371585
+        },
+        {
+          "order": 3,
+          "count": 1202,
+          "share": 0.10262978142076502
+        },
+        {
+          "order": 4,
+          "count": 2267,
+          "share": 0.19356215846994534
+        },
+        {
+          "order": 5,
+          "count": 3178,
+          "share": 0.2713456284153005
+        }
+      ]
+    },
+    {
+      "month": "2025-08-01",
+      "total": 9427,
+      "valid": 9427,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 3314,
+          "share": 0.3515434390580248
+        },
+        {
+          "order": 2,
+          "count": 522,
+          "share": 0.05537286517449878
+        },
+        {
+          "order": 3,
+          "count": 948,
+          "share": 0.10056221491460698
+        },
+        {
+          "order": 4,
+          "count": 1600,
+          "share": 0.169725257239843
+        },
+        {
+          "order": 5,
+          "count": 3043,
+          "share": 0.3227962236130264
+        }
+      ]
+    },
+    {
+      "month": "2025-09-01",
+      "total": 5835,
+      "valid": 5835,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 2013,
+          "share": 0.34498714652956297
+        },
+        {
+          "order": 2,
+          "count": 314,
+          "share": 0.05381319622964867
+        },
+        {
+          "order": 3,
+          "count": 579,
+          "share": 0.09922879177377893
+        },
+        {
+          "order": 4,
+          "count": 991,
+          "share": 0.16983718937446443
+        },
+        {
+          "order": 5,
+          "count": 1938,
+          "share": 0.33213367609254496
+        }
+      ]
+    },
+    {
+      "month": "2025-10-01",
+      "total": 4086,
+      "valid": 4086,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 1396,
+          "share": 0.34165442976015664
+        },
+        {
+          "order": 2,
+          "count": 213,
+          "share": 0.052129221732745964
+        },
+        {
+          "order": 3,
+          "count": 339,
+          "share": 0.08296622613803231
+        },
+        {
+          "order": 4,
+          "count": 604,
+          "share": 0.1478218306412139
+        },
+        {
+          "order": 5,
+          "count": 1534,
+          "share": 0.3754282917278512
+        }
+      ]
+    },
+    {
+      "month": "2025-11-01",
+      "total": 2577,
+      "valid": 2577,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 772,
+          "share": 0.2995731470702367
+        },
+        {
+          "order": 2,
+          "count": 102,
+          "share": 0.03958090803259604
+        },
+        {
+          "order": 3,
+          "count": 190,
+          "share": 0.0737291424136593
+        },
+        {
+          "order": 4,
+          "count": 345,
+          "share": 0.13387660069848661
+        },
+        {
+          "order": 5,
+          "count": 1168,
+          "share": 0.45324020178502133
+        }
+      ]
+    },
+    {
+      "month": "2025-12-01",
+      "total": 2192,
+      "valid": 2192,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 731,
+          "share": 0.333485401459854
+        },
+        {
+          "order": 2,
+          "count": 130,
+          "share": 0.05930656934306569
+        },
+        {
+          "order": 3,
+          "count": 188,
+          "share": 0.08576642335766424
+        },
+        {
+          "order": 4,
+          "count": 227,
+          "share": 0.10355839416058395
+        },
+        {
+          "order": 5,
+          "count": 916,
+          "share": 0.41788321167883213
+        }
+      ]
+    },
+    {
+      "month": "2026-01-01",
+      "total": 3361,
+      "valid": 3361,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 964,
+          "share": 0.2868193989883963
+        },
+        {
+          "order": 2,
+          "count": 204,
+          "share": 0.06069622136268968
+        },
+        {
+          "order": 3,
+          "count": 299,
+          "share": 0.08896161856590301
+        },
+        {
+          "order": 4,
+          "count": 436,
+          "share": 0.12972329663790538
+        },
+        {
+          "order": 5,
+          "count": 1458,
+          "share": 0.43379946444510564
+        }
+      ]
+    },
+    {
+      "month": "2026-02-01",
+      "total": 3540,
+      "valid": 3540,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 1002,
+          "share": 0.2830508474576271
+        },
+        {
+          "order": 2,
+          "count": 220,
+          "share": 0.062146892655367235
+        },
+        {
+          "order": 3,
+          "count": 319,
+          "share": 0.09011299435028249
+        },
+        {
+          "order": 4,
+          "count": 394,
+          "share": 0.11129943502824859
+        },
+        {
+          "order": 5,
+          "count": 1605,
+          "share": 0.4533898305084746
+        }
+      ]
+    },
+    {
+      "month": "2026-03-01",
+      "total": 6602,
+      "valid": 6602,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 1895,
+          "share": 0.2870342320508937
+        },
+        {
+          "order": 2,
+          "count": 391,
+          "share": 0.05922447743108149
+        },
+        {
+          "order": 3,
+          "count": 668,
+          "share": 0.1011814601635868
+        },
+        {
+          "order": 4,
+          "count": 787,
+          "share": 0.11920630112087247
+        },
+        {
+          "order": 5,
+          "count": 2861,
+          "share": 0.43335352923356557
+        }
+      ]
+    },
+    {
+      "month": "2026-04-01",
+      "total": 11948,
+      "valid": 11948,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 3817,
+          "share": 0.3194676933377971
+        },
+        {
+          "order": 2,
+          "count": 623,
+          "share": 0.05214261801138266
+        },
+        {
+          "order": 3,
+          "count": 1266,
+          "share": 0.10595915634415802
+        },
+        {
+          "order": 4,
+          "count": 1609,
+          "share": 0.13466688985604286
+        },
+        {
+          "order": 5,
+          "count": 4633,
+          "share": 0.38776364245061934
+        }
+      ]
+    },
+    {
+      "month": "2026-05-01",
+      "total": 12633,
+      "valid": 12633,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 4250,
+          "share": 0.3364204860286551
+        },
+        {
+          "order": 2,
+          "count": 619,
+          "share": 0.04899865431805588
+        },
+        {
+          "order": 3,
+          "count": 1254,
+          "share": 0.09926383281880788
+        },
+        {
+          "order": 4,
+          "count": 2098,
+          "share": 0.16607298345602786
+        },
+        {
+          "order": 5,
+          "count": 4412,
+          "share": 0.3492440433784533
+        }
+      ]
+    },
+    {
+      "month": "2026-06-01",
+      "total": 12032,
+      "valid": 12032,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 3987,
+          "share": 0.33136635638297873
+        },
+        {
+          "order": 2,
+          "count": 586,
+          "share": 0.04870345744680851
+        },
+        {
+          "order": 3,
+          "count": 1180,
+          "share": 0.09807180851063829
+        },
+        {
+          "order": 4,
+          "count": 1938,
+          "share": 0.16107047872340424
+        },
+        {
+          "order": 5,
+          "count": 4341,
+          "share": 0.3607878989361702
+        }
+      ]
+    },
+    {
+      "month": "2026-07-01",
+      "total": 10984,
+      "valid": 10984,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 3722,
+          "share": 0.33885651857246907
+        },
+        {
+          "order": 2,
+          "count": 501,
+          "share": 0.04561179898033503
+        },
+        {
+          "order": 3,
+          "count": 1019,
+          "share": 0.09277130371449381
+        },
+        {
+          "order": 4,
+          "count": 1774,
+          "share": 0.16150764748725419
+        },
+        {
+          "order": 5,
+          "count": 3968,
+          "share": 0.36125273124544793
+        }
+      ]
+    },
+    {
+      "month": "2026-08-01",
+      "total": 9410,
+      "valid": 9410,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 3188,
+          "share": 0.338788522848034
+        },
+        {
+          "order": 2,
+          "count": 449,
+          "share": 0.04771519659936238
+        },
+        {
+          "order": 3,
+          "count": 814,
+          "share": 0.08650371944739639
+        },
+        {
+          "order": 4,
+          "count": 1398,
+          "share": 0.1485653560042508
+        },
+        {
+          "order": 5,
+          "count": 3561,
+          "share": 0.37842720510095645
+        }
+      ]
+    },
+    {
+      "month": "2026-09-01",
+      "total": 5752,
+      "valid": 5752,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 1934,
+          "share": 0.336230876216968
+        },
+        {
+          "order": 2,
+          "count": 288,
+          "share": 0.05006954102920723
+        },
+        {
+          "order": 3,
+          "count": 499,
+          "share": 0.08675243393602225
+        },
+        {
+          "order": 4,
+          "count": 864,
+          "share": 0.1502086230876217
+        },
+        {
+          "order": 5,
+          "count": 2167,
+          "share": 0.3767385257301808
+        }
+      ]
+    },
+    {
+      "month": "2026-10-01",
+      "total": 5076,
+      "valid": 5076,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 2145,
+          "share": 0.42257683215130026
+        },
+        {
+          "order": 2,
+          "count": 245,
+          "share": 0.04826635145784082
+        },
+        {
+          "order": 3,
+          "count": 408,
+          "share": 0.08037825059101655
+        },
+        {
+          "order": 4,
+          "count": 580,
+          "share": 0.11426319936958235
+        },
+        {
+          "order": 5,
+          "count": 1698,
+          "share": 0.33451536643026003
+        }
+      ]
+    },
+    {
+      "month": "2026-11-01",
+      "total": 3748,
+      "valid": 3748,
+      "exceptions": 0,
+      "buckets": [
+        {
+          "order": 1,
+          "count": 1641,
+          "share": 0.4378335112059765
+        },
+        {
+          "order": 2,
+          "count": 184,
+          "share": 0.04909284951974386
+        },
+        {
+          "order": 3,
+          "count": 362,
+          "share": 0.09658484525080042
+        },
+        {
+          "order": 4,
+          "count": 406,
+          "share": 0.10832443970117396
+        },
+        {
+          "order": 5,
+          "count": 1155,
+          "share": 0.3081643543223052
+        }
       ]
     }
   ]

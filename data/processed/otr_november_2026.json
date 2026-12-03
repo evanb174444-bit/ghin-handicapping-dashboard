@@ -1,0 +1,17 @@
+{
+  "activityMonth": "2026-11",
+  "renewed": 10740,
+  "upForRenewal": 13232,
+  "notRenewed": 2492,
+  "onTimeRenewalRate": 0.8116686819830713,
+  "renewalEligibilitySnapshot": "2026-06-01",
+  "renewalExpectedSnapshot": "2026-09-01",
+  "renewalSourceException": "Evan authorized earlier expiration snapshot for November on-time renewals on December 2, 2026. June recorded November expirations substitute for September; intervening renewal or expiration changes may alter eligibility. Outcomes use December 2 Active-anywhere status.",
+  "renewalComparable": false,
+  "renewalMethod": "upForRenewal: distinct golfer_ids from three-months-prior GC Golfer Clubs rows with inactive_date in target month, regardless of row status; renewed: eligible golfer_id is Active anywhere in Current Month_Golfer Detail",
+  "sourceHashes": {
+    "/Users/EvanBelfi/Documents/GHIN Handicapping Dashboard/output/gc_refresh_2026_12_02/data/raw/2026-12/Current Month_Golfer Detail.csv": "bb7c222ab6fff3a04f7ebccecea1be53f66a2f75242a8e13b6ab55d3d0b2cefa",
+    "/Users/EvanBelfi/Documents/GHIN Handicapping Dashboard/output/gc_refresh_2026_12_02/data/raw/2026-09/Three-Months-Prior_GC Golfer Clubs.csv": "28b699e9ef1826eaf27fdd19c2d6ab5dccc2eb5f7772f3760d1fa582c4cdb514"
+  },
+  "published": false
+}

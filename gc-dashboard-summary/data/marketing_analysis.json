@@ -1,10 +1,17 @@
 {
   "metadata": {
     "schemaVersion": 1,
-    "source": "USGA 2026 Accelerate - Media Report - Thru 08.02.26(Tactic Report YTD Thru 08.csv",
-    "reportMonth": "2026-08",
-    "activityThrough": "2026-08-02",
-    "status": "generated"
+    "source": "Project Accelerate Monthlies - October 2026.xlsx: October Accelerate Report; retained January\u2013September dashboard history",
+    "reportMonth": "2026-11",
+    "activityThrough": "2026-10-31",
+    "status": "validated October increment; local review",
+    "crossCheck": "gupta_export_handicapping_october2026.csv",
+    "influencerActivityThrough": "2026-09-30",
+    "countingUnit": "Advertising-reported conversions, not verified paid memberships",
+    "sourceSha256": {
+      "Project Accelerate Monthlies - October 2026.xlsx": "4c6ef32272207f71c7956ece33e6c41417eb2c7075fc6f75da80fe513739d1e0",
+      "gupta_export_handicapping_october2026.csv": "52422f583855183961587a331eb87dd96311aa1b39e708cd4c554f6097f84b8a"
+    }
   },
   "monthlyPerformance": [
     {
@@ -85,15 +92,48 @@
       "cvr": 0.017621843447169005
     },
     {
+      "month": "Aug",
+      "spend": 44510.30000000005,
+      "conversions": 3676,
+      "cpa": 12.108351468988044,
+      "impressions": 6181706,
+      "clicks": 258578,
+      "ctr": 0.04182955320100956,
+      "cpc": 0.1721349070686603,
+      "cvr": 0.014216213289607005
+    },
+    {
+      "month": "Sep",
+      "spend": 35813,
+      "conversions": 2063,
+      "impressions": 4960694,
+      "clicks": 206908,
+      "cpa": 17.35967038293747,
+      "ctr": 0.04170948661618717,
+      "cpc": 0.17308658920873046,
+      "cvr": 0.009970614959305586
+    },
+    {
+      "month": "Oct",
+      "spend": 53001.75,
+      "conversions": 1797,
+      "impressions": 3343153,
+      "clicks": 186204,
+      "cpa": 29.49457429048414,
+      "ctr": 0.05569712184874578,
+      "cpc": 0.28464345556486437,
+      "cvr": 0.009650705677643874
+    },
+    {
       "month": "YTD",
-      "spend": 569544.7,
-      "conversions": 25904,
-      "impressions": 83938158,
-      "clicks": 1888736,
-      "cpa": 21.986747220506484,
-      "ctr": 0.022501518320189966,
-      "cpc": 0.30154807236162173,
-      "cvr": 0.01371499246056622
+      "spend": 702869.75,
+      "conversions": 33440,
+      "impressions": 98423711,
+      "clicks": 2540426,
+      "cpa": 21.018832236842105,
+      "ctr": 0.02581111781082914,
+      "cpc": 0.2766739712158512,
+      "cvr": 0.013163146653356564
     }
   ],
   "monthlyFunnelSpend": [
@@ -140,251 +180,101 @@
       "conversion": 34106.390000000014
     },
     {
+      "month": "Aug",
+      "awareness": 1246.0,
+      "consideration": 18081.690000000002,
+      "conversion": 25182.609999999986
+    },
+    {
+      "month": "Sep",
+      "awareness": 1067,
+      "consideration": 20500,
+      "conversion": 14246
+    },
+    {
+      "month": "Oct",
+      "awareness": 0,
+      "consideration": 28916.350000000002,
+      "conversion": 24085.4
+    },
+    {
       "month": "YTD",
-      "awareness": 109698.0,
-      "consideration": 264432.31,
-      "conversion": 195414.39
+      "awareness": 112011.0,
+      "consideration": 331930.35,
+      "conversion": 258928.4
     }
   ],
   "funnel": [
     {
       "stage": "Awareness",
       "objective": "Drive reach and introduce the brand to new audiences.",
-      "spend": 109698.0,
+      "spend": 112011,
       "conversions": 0,
-      "impressions": 8122166,
-      "clicks": 5417,
       "cpa": null,
-      "ctr": 0.0006669403210916891,
-      "cpc": 20.25069226509138,
+      "impressions": 8563736,
+      "clicks": 5597,
+      "ctr": 0.0006535698905244159,
+      "cpc": 20.01268536716098,
       "cvr": 0.0
     },
     {
       "stage": "Interest / Consideration",
       "objective": "Drive engagement and traffic from interested audiences.",
-      "spend": 264432.31,
-      "conversions": 406,
-      "impressions": 69204273,
-      "clicks": 1649565,
-      "cpa": 651.3111083743843,
-      "ctr": 0.023836172659454136,
-      "cpc": 0.160304268094922,
-      "cvr": 0.0002461254936907609
+      "spend": 331930.35,
+      "conversions": 955,
+      "cpa": 347.5710471204188,
+      "impressions": 82741348,
+      "clicks": 2258659,
+      "ctr": 0.027297826958294177,
+      "cpc": 0.14695903631313978,
+      "cvr": 0.0004228172557256319
     },
     {
       "stage": "Conversion",
       "objective": "Capture demand and drive registrations.",
-      "spend": 195414.39,
-      "conversions": 25498,
-      "impressions": 6611719,
-      "clicks": 233754,
-      "cpa": 7.663910502784533,
-      "ctr": 0.03535449706800909,
-      "cpc": 0.8359830847814369,
-      "cvr": 0.1090804863232287
+      "spend": 258928.4,
+      "conversions": 32485,
+      "cpa": 7.970706479913806,
+      "impressions": 7118627,
+      "clicks": 276170,
+      "ctr": 0.038795402540405616,
+      "cpc": 0.9375688887279574,
+      "cvr": 0.11762682405764566
     }
   ],
   "channels": [
     {
       "channel": "Cable / CTV",
       "funnelRole": "Awareness",
-      "spend": 35000.0,
+      "spend": 35000,
       "conversions": 0,
+      "cpa": null,
       "impressions": 1700000,
       "clicks": 0,
-      "cpa": null,
       "ctr": 0.0,
       "cpc": null,
-      "cvr": 0.0
+      "cvr": null
     },
     {
-      "channel": "Streaming",
-      "funnelRole": "Awareness",
-      "spend": 50000.0,
-      "conversions": 0,
-      "impressions": 1060000,
-      "clicks": 0,
-      "cpa": null,
-      "ctr": 0.0,
-      "cpc": null,
-      "cvr": 0.0
-    },
-    {
-      "channel": "YouTube (Awareness)",
-      "funnelRole": "Awareness",
-      "spend": 15948.0,
-      "conversions": 0,
-      "impressions": 3620486,
-      "clicks": 2631,
-      "cpa": null,
-      "ctr": 0.0007266980178904158,
-      "cpc": 6.06157354618016,
-      "cvr": 0.0
-    },
-    {
-      "channel": "Reddit",
-      "funnelRole": "Awareness",
-      "spend": 8750.0,
-      "conversions": 0,
-      "impressions": 1741680,
-      "clicks": 2786,
-      "cpa": null,
-      "ctr": 0.0015996049791006384,
-      "cpc": 3.14070351758794,
-      "cvr": 0.0
-    },
-    {
-      "channel": "Meta Ads (Non-Influencer)",
-      "funnelRole": "Interest / Consideration",
-      "spend": 58784.0,
-      "conversions": 87,
-      "impressions": 9185281,
-      "clicks": 623105,
-      "cpa": 675.6781609195402,
-      "ctr": 0.06783733671294324,
-      "cpc": 0.09434044021473106,
-      "cvr": 0.00013962333796069682
-    },
-    {
-      "channel": "Meta (Influencer / Creator)",
-      "funnelRole": "Interest / Consideration",
-      "spend": 63216.0,
-      "conversions": 155,
-      "impressions": 7606780,
-      "clicks": 498256,
-      "cpa": 407.8451612903226,
-      "ctr": 0.06550156570848638,
-      "cpc": 0.12687453838990398,
-      "cvr": 0.00031108506470569345
-    },
-    {
-      "channel": "Venmo / Paypal",
-      "funnelRole": "Interest / Consideration",
-      "spend": 15000.0,
-      "conversions": 2,
-      "impressions": 1535807,
-      "clicks": 2607,
-      "cpa": 7500.0,
-      "ctr": 0.0016974789149938761,
-      "cpc": 5.7537399309551205,
-      "cvr": 0.0007671653241273494
-    },
-    {
-      "channel": "Youtube (For Action)",
-      "funnelRole": "Interest / Consideration",
-      "spend": 31235.0,
-      "conversions": 0,
-      "impressions": 15414944,
-      "clicks": 281560,
-      "cpa": null,
-      "ctr": 0.018265392336164178,
-      "cpc": 0.11093550220201734,
-      "cvr": 0.0
-    },
-    {
-      "channel": "Reddit (Traffic)",
-      "funnelRole": "Interest / Consideration",
-      "spend": 12658.71,
-      "conversions": 9,
-      "impressions": 1375224,
-      "clicks": 9574,
-      "cpa": 1406.5233333333333,
-      "ctr": 0.006961774954480143,
-      "cpc": 1.3221965740547315,
-      "cvr": 0.0009400459578023815
-    },
-    {
-      "channel": "TikTok (Traffic)",
-      "funnelRole": "Interest / Consideration",
-      "spend": 41449.7,
-      "conversions": 59,
-      "impressions": 13432276,
-      "clicks": 116431,
-      "cpa": 702.5372881355931,
-      "ctr": 0.00866800235492481,
-      "cpc": 0.3560022674373663,
-      "cvr": 0.0005067378962647405
-    },
-    {
-      "channel": "TikTok (Search)",
-      "funnelRole": "Interest / Consideration",
-      "spend": 5278.85,
-      "conversions": 2,
-      "impressions": 669482,
-      "clicks": 10565,
-      "cpa": 2639.425,
-      "ctr": 0.015780857439034957,
-      "cpc": 0.49965451964032187,
-      "cvr": 0.0001893043066729768
-    },
-    {
-      "channel": "X (Twitter)",
-      "funnelRole": "Interest / Consideration",
-      "spend": 36810.05,
-      "conversions": 92,
-      "impressions": 19984479,
-      "clicks": 107467,
-      "cpa": 400.1092391304348,
-      "ctr": 0.005377523226900236,
-      "cpc": 0.34252421673630046,
-      "cvr": 0.000856076749141597
-    },
-    {
-      "channel": "WRX Emails",
+      "channel": "ChatGPT",
       "funnelRole": "Conversion",
-      "spend": 15000.0,
-      "conversions": 6,
-      "impressions": 218006,
-      "clicks": 413,
-      "cpa": 2500.0,
-      "ctr": 0.0018944432722035173,
-      "cpc": 36.31961259079903,
-      "cvr": 0.014527845036319613
-    },
-    {
-      "channel": "YouTube (Demand Gen)",
-      "funnelRole": "Conversion",
-      "spend": 19671.39,
-      "conversions": 0,
-      "impressions": 3849622,
-      "clicks": 57532,
-      "cpa": null,
-      "ctr": 0.014944843935326637,
-      "cpc": 0.34192084405200585,
-      "cvr": 0.0
-    },
-    {
-      "channel": "Paid Search (Google)",
-      "funnelRole": "Conversion",
-      "spend": 76631.0,
-      "conversions": 12722,
-      "impressions": 886214,
-      "clicks": 114629,
-      "cpa": 6.023502593931772,
-      "ctr": 0.12934686204460774,
-      "cpc": 0.6685132034650917,
-      "cvr": 0.11098413141526141
-    },
-    {
-      "channel": "Google Performance Max",
-      "funnelRole": "Conversion",
-      "spend": 64112.0,
-      "conversions": 12701,
-      "impressions": 326868,
-      "clicks": 58486,
-      "cpa": 5.047791512479332,
-      "ctr": 0.17892849713034006,
-      "cpc": 1.0961939609479192,
-      "cvr": 0.217163081763157
+      "spend": 4301,
+      "conversions": 7,
+      "cpa": 614.4285714285714,
+      "impressions": 190974,
+      "clicks": 1226,
+      "ctr": 0.006419722056405584,
+      "cpc": 3.50815660685155,
+      "cvr": 0.005709624796084829
     },
     {
       "channel": "GolfTec / Skytrak Email",
       "funnelRole": "Conversion",
-      "spend": 18000.0,
+      "spend": 18000,
       "conversions": 69,
+      "cpa": 260.8695652173913,
       "impressions": 1238968,
       "clicks": 2694,
-      "cpa": 260.8695652173913,
       "ctr": 0.002174390299023058,
       "cpc": 6.6815144766147,
       "cvr": 0.025612472160356347
@@ -392,45 +282,249 @@
     {
       "channel": "GolfTec SMS",
       "funnelRole": "Conversion",
-      "spend": 2000.0,
+      "spend": 2000,
       "conversions": 0,
+      "cpa": null,
       "impressions": 92041,
       "clicks": 0,
-      "cpa": null,
       "ctr": 0.0,
       "cpc": null,
-      "cvr": 0.0
-    }
-  ],
-  "influencers": [
+      "cvr": null
+    },
     {
-      "channel": "Meta Ads (Non-Influencer)",
-      "funnelRole": "Interest / Consideration",
-      "spend": 58784.0,
-      "conversions": 87,
-      "impressions": 9185281,
-      "clicks": 623105,
-      "cpa": 675.6781609195402,
-      "ctr": 0.06783733671294324,
-      "cpc": 0.09434044021473106,
-      "cvr": 0.00013962333796069682
+      "channel": "Google Performance Max",
+      "funnelRole": "Conversion",
+      "spend": 92131.93,
+      "conversions": 15569,
+      "cpa": 5.9176523861519685,
+      "impressions": 468580,
+      "clicks": 73868,
+      "ctr": 0.1576422382517393,
+      "cpc": 1.2472509070233389,
+      "cvr": 0.2107678561758813
     },
     {
       "channel": "Meta (Influencer / Creator)",
       "funnelRole": "Interest / Consideration",
-      "spend": 63216.0,
-      "conversions": 155,
-      "impressions": 7606780,
-      "clicks": 498256,
-      "cpa": 407.8451612903226,
-      "ctr": 0.06550156570848638,
-      "cpc": 0.12687453838990398,
-      "cvr": 0.00031108506470569345
+      "spend": 81290,
+      "conversions": 185,
+      "cpa": 439.4054054054054,
+      "impressions": 9927319,
+      "clicks": 703501,
+      "ctr": 0.0708651550332975,
+      "cpc": 0.11555065309075609,
+      "cvr": 0.0002629704861826778
+    },
+    {
+      "channel": "Meta Ads (Non-Influencer)",
+      "funnelRole": "Interest / Consideration",
+      "spend": 68600,
+      "conversions": 109,
+      "cpa": 629.3577981651376,
+      "impressions": 10274356,
+      "clicks": 711158,
+      "ctr": 0.06921679568043,
+      "cpc": 0.09646238951119161,
+      "cvr": 0.00015327114368396334
+    },
+    {
+      "channel": "Paid Search (Google)",
+      "funnelRole": "Conversion",
+      "spend": 107824.47,
+      "conversions": 16841,
+      "cpa": 6.402498070185856,
+      "impressions": 1060436,
+      "clicks": 140437,
+      "ctr": 0.13243326329924673,
+      "cpc": 0.7677782208392375,
+      "cvr": 0.11991853998590116
+    },
+    {
+      "channel": "Reddit",
+      "funnelRole": "Awareness",
+      "spend": 8750,
+      "conversions": 0,
+      "cpa": null,
+      "impressions": 1741680,
+      "clicks": 2786,
+      "ctr": 0.0015996049791006384,
+      "cpc": 3.14070351758794,
+      "cvr": 0.0
+    },
+    {
+      "channel": "Reddit (Traffic)",
+      "funnelRole": "Interest / Consideration",
+      "spend": 12659,
+      "conversions": 9,
+      "cpa": 1406.5555555555557,
+      "impressions": 1375224,
+      "clicks": 9574,
+      "ctr": 0.006961774954480143,
+      "cpc": 1.322226864424483,
+      "cvr": 0.0009400459578023815
+    },
+    {
+      "channel": "Streaming",
+      "funnelRole": "Awareness",
+      "spend": 50000,
+      "conversions": 0,
+      "cpa": null,
+      "impressions": 1060000,
+      "clicks": 0,
+      "ctr": 0.0,
+      "cpc": null,
+      "cvr": null
+    },
+    {
+      "channel": "TikTok (Search)",
+      "funnelRole": "Interest / Consideration",
+      "spend": 5279,
+      "conversions": 2,
+      "cpa": 2639.5,
+      "impressions": 669482,
+      "clicks": 10565,
+      "ctr": 0.015780857439034957,
+      "cpc": 0.4996687174633223,
+      "cvr": 0.0001893043066729768
+    },
+    {
+      "channel": "TikTok (Traffic)",
+      "funnelRole": "Interest / Consideration",
+      "spend": 41622.32,
+      "conversions": 66,
+      "cpa": 630.6412121212121,
+      "impressions": 13499967,
+      "clicks": 117857,
+      "ctr": 0.008730169488562454,
+      "cpc": 0.3531595068600083,
+      "cvr": 0.0005600006787887015
+    },
+    {
+      "channel": "Venmo / Paypal",
+      "funnelRole": "Interest / Consideration",
+      "spend": 15000,
+      "conversions": 2,
+      "cpa": 7500.0,
+      "impressions": 1535807,
+      "clicks": 2607,
+      "ctr": 0.0016974789149938761,
+      "cpc": 5.7537399309551205,
+      "cvr": 0.0007671653241273494
+    },
+    {
+      "channel": "WRX Emails",
+      "funnelRole": "Conversion",
+      "spend": 15000,
+      "conversions": 6,
+      "cpa": 2500.0,
+      "impressions": 218006,
+      "clicks": 413,
+      "ctr": 0.0018944432722035173,
+      "cpc": 36.31961259079903,
+      "cvr": 0.014527845036319613
+    },
+    {
+      "channel": "X (Twitter)",
+      "funnelRole": "Interest / Consideration",
+      "spend": 36810,
+      "conversions": 92,
+      "cpa": 400.10869565217394,
+      "impressions": 19984479,
+      "clicks": 107467,
+      "ctr": 0.005377523226900236,
+      "cpc": 0.34252375147719766,
+      "cvr": 0.000856076749141597
+    },
+    {
+      "channel": "YouTube (Awareness)",
+      "funnelRole": "Awareness",
+      "spend": 18261,
+      "conversions": 0,
+      "cpa": null,
+      "impressions": 4062056,
+      "clicks": 2811,
+      "ctr": 0.00069201409335568,
+      "cpc": 6.496264674493063,
+      "cvr": 0.0
+    },
+    {
+      "channel": "YouTube (Demand Gen)",
+      "funnelRole": "Conversion",
+      "spend": 19671,
+      "conversions": 0,
+      "cpa": null,
+      "impressions": 3849622,
+      "clicks": 57532,
+      "ctr": 0.014944843935326637,
+      "cpc": 0.34191406521587986,
+      "cvr": 0.0
+    },
+    {
+      "channel": "Youtube (For Action)",
+      "funnelRole": "Interest / Consideration",
+      "spend": 50332.12,
+      "conversions": 2,
+      "cpa": 25166.06,
+      "impressions": 23042199,
+      "clicks": 421752,
+      "ctr": 0.01830346140140531,
+      "cpc": 0.11934056032929305,
+      "cvr": 4.742123333143648e-06
+    },
+    {
+      "channel": "Facebook",
+      "funnelRole": "Interest / Consideration",
+      "spend": 4290.34,
+      "conversions": 202,
+      "impressions": 414687,
+      "clicks": 20564,
+      "cpa": 21.23930693069307,
+      "ctr": 0.049589208246219436,
+      "cpc": 0.20863353433184206,
+      "cvr": 0.009822991635868509
+    },
+    {
+      "channel": "Instagram",
+      "funnelRole": "Interest / Consideration",
+      "spend": 16047.57,
+      "conversions": 286,
+      "impressions": 2018098,
+      "clicks": 153614,
+      "cpa": 56.11038461538462,
+      "ctr": 0.07611820635073223,
+      "cpc": 0.10446684546981395,
+      "cvr": 0.001861809470490971
+    }
+  ],
+  "influencers": [
+    {
+      "channel": "Meta (Influencer / Creator)",
+      "funnelRole": "Interest / Consideration",
+      "spend": 81290,
+      "conversions": 185,
+      "cpa": 439.4054054054054,
+      "impressions": 9927319,
+      "clicks": 703501,
+      "ctr": 0.0708651550332975,
+      "cpc": 0.11555065309075609,
+      "cvr": 0.0002629704861826778
+    },
+    {
+      "channel": "Meta Ads (Non-Influencer)",
+      "funnelRole": "Interest / Consideration",
+      "spend": 68600,
+      "conversions": 109,
+      "cpa": 629.3577981651376,
+      "impressions": 10274356,
+      "clicks": 711158,
+      "ctr": 0.06921679568043,
+      "cpc": 0.09646238951119161,
+      "cvr": 0.00015327114368396334
     }
   ],
   "qa": {
     "worksheetsRead": [
-      "Tactic Report YTD Thru 08"
+      "Cumulative dashboard screenshot through 9.30"
     ],
     "subtotalRows": {
       "January Accelerate Report": {
@@ -474,8 +568,26 @@
     },
     "formulaCellsUsedAsCachedValues": 0,
     "excelErrorCellsSeen": 2,
-    "sectionSubtotalReconciliationsPassed": true,
+    "sectionSubtotalReconciliationsPassed": false,
     "blendedTotalReconciliationsPassed": true,
-    "warnings": []
+    "warnings": [
+      "September increment is September 30 cumulative minus August 30 cumulative; includes any August 31 activity and revisions.",
+      "Reported totals retained. Channel conversions sum to 31,650 versus reported 31,643; Conversion stage subtotal excludes 7 ChatGPT conversions. Channel impressions sum to 95,080,828 versus reported 95,080,558 (270 difference). Derived CPA/CPC use spend divided by conversions/clicks, not inconsistent screenshot subtotal formulas.",
+      "October channels and blended totals match Gupta CSV exactly. Gupta also has166,218 link clicks; dashboard uses186,204 total clicks consistently.",
+      "October workbook subtotal CPC formulas are inconsistent; CPA/CPC/CTR/CVR recomputed from underlying counts, not sums of channel rates.",
+      "January\u2013September dashboard history preserved. New workbook revises July/August and September; not applied as an unapproved historical restatement.",
+      "Facebook/Instagram October placements do not separate influencer versus non-influencer, so influencer table retains September coverage."
+    ],
+    "channelSums": {
+      "spend": 649868,
+      "conversions": 31650,
+      "impressions": 95080828,
+      "clicks": 2354222
+    },
+    "octoberChannelAndBlendedReconciled": true,
+    "guptaCrossCheckPassed": true,
+    "octoberSourceSheet": "October Accelerate Report",
+    "octoberSourceRange": "B11:L32",
+    "priorHistoryPreserved": true
   }
 }

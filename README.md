@@ -1,49 +1,32 @@
-# Handicapping and GHIN Dashboard
+# USGA Unified GHIN Dashboard
 
-Static executive dashboard designed for local review over HTTP and publication through GitHub Pages. The approved dashboard is the presentation layer; dashboard-safe processed data and generators remain in this repository while raw source exports stay local.
+Start with [the current monthly refresh runbook](docs/MONTHLY_REFRESH_CURRENT.md), then [the operations handoff](docs/OPERATIONS_HANDOFF.md). It records current source periods, metric definitions, refresh steps, remaining migration gaps and publishing rules. Copilot reads [.github/copilot-instructions.md](.github/copilot-instructions.md); the same handoff applies to any maintainer.
 
-## Run locally
+The maintained repository is USGA Azure DevOps `GHIN-Unified-Dashboard`. This is the maintained source; Evan also authorized personal GitHub Pages as a development review destination when explicitly requested. Kai owns pipeline and DNS setup; the live URL and deployment-trigger branch are not yet confirmed. A repository push may publish immediately and requires explicit authorization.
 
-```bash
-./scripts/serve_dashboard.sh
+## Preview locally
+
+```sh
+python3 scripts/serve_local_review.py
 ```
 
-Open `http://127.0.0.1:8000/`. Do not validate the modular data-loading flow with `file://`, because browser security rules can block `fetch()` requests.
+Open http://127.0.0.1:8767/review.html. Restart the server after changing the main HTML. For the original entry point use `bash scripts/serve_dashboard.sh` and http://127.0.0.1:8000/.
 
-## Public entry point
+`index.html` redirects to `Handicapping and GHIN Dashboard.html`. Embedded GC lifecycle and association pages require the files under `gc-dashboard-summary/`. Preserve their relative paths and approved aggregate JSON assets.
 
-- `index.html` redirects to the approved standalone `Handicapping and GHIN Dashboard.html`.
-- The standalone dashboard embeds its dashboard data and does not require a backend.
-- The earlier modular application in `assets/` reads `data/processed/mock_metrics.json` with `fetch()` and therefore requires HTTP.
+## Maintain safely
 
-## Data and QA
+Read the handoff and applicable methodology, validate inputs and derived totals, update source helpers and embedded HTML together, then check the actual local browser output. Commit and push only the reviewed files when Evan requests it. Verify the actual deployed site after an authorized publication. Keep raw identities, credentials, backups and private staging out of the repository and hosting output.
 
-Regenerate deterministic mock data and run checks:
+The existing `npm test` checks a legacy mock dataset, not the installed dashboard. Do not use the mock generator to refresh production metrics. Existing dated importers and browser tests need path, period and dependency review before reuse. Processing scripts have not all been made portable; see [the portability inventory](docs/PORTABILITY_INVENTORY.json).
 
-```bash
-npm run generate
-npm test
-```
+## Documentation
 
-Raw files are intentionally not published. Dashboard components should consume reviewed, dashboard-safe processed data.
+- [Current operating handoff](docs/OPERATIONS_HANDOFF.md)
+- [Shared refresh contract](docs/gc/SHARED_DASHBOARD_REFRESH.md) and [export ledger](docs/gc/SHARED_EXPORT_LEDGER.csv)
+- [GC monthly methodology/runbook](docs/gc/MONTHLY_GC_RUNBOOK.md)
+- [Step-by-step refresh process](docs/REFRESH_PROCESS.md)
+- [Metric definitions](docs/METRIC_DEFINITIONS.md) and [numerical provenance](docs/DATA_PROVENANCE.md)
+- [Review and publishing checklist](docs/REVIEW_AND_PUBLISH.md)
 
-## Repository map
-
-- `index.html` — public dashboard entry point
-- `assets/` — presentation and interaction code
-- `data/processed/` — dashboard-safe mock records
-- `schemas/` — processed-data contract
-- `scripts/` — deterministic generator and QA
-- `Handicapping and GHIN Dashboard.html` — approved standalone dashboard
-- `SOURCE_DATA_DEPENDENCIES.md` — source-data requirements
-
-## Review and deployment workflow
-
-1. Update numbers and generated dashboard-safe data locally.
-2. Run `npm test` and serve the dashboard with `./scripts/serve_dashboard.sh`.
-3. Review `git status` and `git diff --stat`, then validate the dashboard in a browser at `http://127.0.0.1:8000/`.
-4. Commit only reviewed files.
-5. Push `main` only after explicit approval to push live.
-6. GitHub Pages publishes from the repository root on `main`.
-
-Never commit raw exports, backups, credentials, or sensitive source files. Before every live push, confirm the intended changed files and a clean working tree after the commit.
+Complete processing migration and deployment verification before retiring any legacy workspace.

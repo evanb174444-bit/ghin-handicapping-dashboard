@@ -5505,6 +5505,7 @@ async function loadGhinTrialsData() {
   }];
   GHIN_TRIALS_GC_MONTHLY_DRAFT = Array.isArray(data.gcMonthly) ? data.gcMonthly : [];
   GHIN_TRIALS_CONVERSION_BUCKETS_DRAFT = data.conversionBuckets;
+  TRIAL_MONTHLY_TIMING_DATA = data.monthlyConversionTiming || [];
   GHIN_TRIALS_AGA_DRAFT = data.agaConversions;
 }
 
@@ -5774,11 +5775,11 @@ function enrich(r) {
   const priorActive = prior?.activeGolfers ?? null;
   const ytdNew = ytdSum(r.year, m, "newGolfers");
   const priorYtdNew = ytdSum(r.year - 1, m, "newGolfers");
-  const ytdReactivations = ytdSum(r.year, m, "reactivations");
+  const ytdReactivations = r.reactivations == null ? null : ytdSum(r.year, m, "reactivations");
   const priorYtdReactivations = ytdSum(r.year - 1, m, "reactivations");
   return {
     ...r,
-    priorYearActiveGolfers: priorActive,
+    priorYearActiveGolfers: r.priorYearActiveGolfers ?? priorActive,
     yoyActiveChange: r.activeGolfers != null && priorActive != null ? r.activeGolfers - priorActive : null,
     yoyActivePct: r.activeGolfers != null && priorActive ? (r.activeGolfers - priorActive) / priorActive : null,
     ytdNewGolfers: ytdNew,
@@ -5789,7 +5790,7 @@ function enrich(r) {
     priorYtdReactivations,
     ytdReactivationsChange: ytdReactivations != null && priorYtdReactivations != null ? ytdReactivations - priorYtdReactivations : null,
     ytdReactivationsPct: ytdReactivations != null && priorYtdReactivations ? (ytdReactivations - priorYtdReactivations) / priorYtdReactivations : null,
-    retainedGolfers: r.retentionRate != null && priorActive != null ? Math.round(r.retentionRate * priorActive) : null,
+    retainedGolfers: r.retainedGolfers ?? (r.retentionRate != null && priorActive != null ? Math.round(r.retentionRate * priorActive) : null),
     notRenewed: r.upForRenewal != null && r.renewed != null ? r.upForRenewal - r.renewed : null,
     newShare: r.activeGolfers && r.newGolfers != null ? r.newGolfers / r.activeGolfers : null,
     recoveryShare: r.activeGolfers && r.reactivations != null ? r.reactivations / r.activeGolfers : null
@@ -7155,6 +7156,27 @@ function ghinGcTrialConversionsSvg() {
 }
 
 
+let TRIAL_MONTHLY_TIMING_DATA=[];
+let trialTimingYear='all',trialTimingMetric='share';
+const trialTimingVisible=new Set([1,5]);
+const trialTimingNames=['First day · 0 days','Next day · 1 day','First week · 2–7 days','First month · 8–30 days','Beyond 1 month · 31+ days'];
+const trialTimingColors=['#d56a30','#3985b2','#168b80','#b33b84','#173d66'];
+function changeTrialTiming(key,value){if(key==='year')trialTimingYear=value;else if(key==='metric')trialTimingMetric=value;else{const n=Number(value);trialTimingVisible.has(n)?trialTimingVisible.delete(n):trialTimingVisible.add(n);}document.getElementById('monthlyTrialTimingTile').outerHTML=monthlyTrialTimingTile();}
+function showMonthlyTrialTiming(event,point){const box=point.closest('#monthlyTrialTimingTile'),tip=box.querySelector('.monthly-timing-tooltip');tip.innerHTML=`<strong>${point.dataset.month}</strong><div>${point.dataset.bucket}</div><div><b>${point.dataset.share}%</b> · ${point.dataset.count} conversions</div><small>${point.dataset.total} conversions in month</small>`;tip.hidden=false;const r=box.getBoundingClientRect(),p=point.getBoundingClientRect();tip.style.left=Math.max(12,Math.min(p.left-r.left-100,r.width-260))+'px';tip.style.top=Math.max(58,p.top-r.top-115)+'px';}
+function hideMonthlyTrialTiming(point){point.closest('#monthlyTrialTimingTile').querySelector('.monthly-timing-tooltip').hidden=true;}
+function monthlyTrialTimingTile(){
+ const all=TRIAL_MONTHLY_TIMING_DATA,rows=all.filter(r=>trialTimingYear==='all'||r.month.startsWith(trialTimingYear));
+ if(!all.length)return '';
+ const label=m=>new Date(m+'T12:00:00').toLocaleDateString('en-US',{month:'short',year:'numeric'}),years=[...new Set(all.map(r=>r.month.slice(0,4)))];
+ const w=1280,h=380,l=58,r=25,t=28,b=62,values=rows.flatMap(d=>d.buckets.filter(v=>trialTimingVisible.has(v.order)).map(v=>trialTimingMetric==='share'?v.share*100:v.count));
+ const max=trialTimingMetric==='share'?Math.max(10,Math.ceil(Math.max(0,...values)/10)*10):Math.max(100,Math.ceil(Math.max(0,...values)/1000)*1000),x=i=>l+i*(w-l-r)/Math.max(1,rows.length-1),y=v=>h-b-v/max*(h-t-b),val=v=>trialTimingMetric==='share'?v.share*100:v.count;
+ let svg=Array.from({length:5},(_,i)=>{const v=max*i/4;return `<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="#e1e9f1"/><text x="${l-12}" y="${y(v)+4}" text-anchor="end" fill="#60758e" font-size="12">${trialTimingMetric==='share'?v.toFixed(0)+'%':fmt(v)}</text>`;}).join('');
+ svg+=rows.map((d,i)=>{const show=rows.length<=12||i%3===0||i===rows.length-1;return show?`<text x="${x(i)}" y="${h-b+28}" text-anchor="middle" fill="#60758e" font-size="12">${label(d.month)}</text>`:'';}).join('');
+ for(let j=0;j<5;j++){if(!trialTimingVisible.has(j+1))continue;const points=rows.map((d,i)=>({d,i,v:d.buckets.find(v=>v.order===j+1)}));svg+=`<polyline points="${points.map(p=>`${x(p.i)},${y(val(p.v))}`).join(' ')}" fill="none" stroke="${trialTimingColors[j]}" stroke-width="3"/>`+points.map(p=>`<g tabindex="0" role="button" aria-label="${label(p.d.month)}, ${trialTimingNames[j]}, ${(p.v.share*100).toFixed(1)}%, ${fmt(p.v.count)} conversions" data-month="${label(p.d.month)}" data-bucket="${trialTimingNames[j]}" data-share="${(p.v.share*100).toFixed(1)}" data-count="${fmt(p.v.count)}" data-total="${fmt(p.d.total)}" onpointerenter="showMonthlyTrialTiming(event,this)" onpointerleave="hideMonthlyTrialTiming(this)" onfocus="showMonthlyTrialTiming(event,this)" onblur="hideMonthlyTrialTiming(this)" onclick="showMonthlyTrialTiming(event,this)"><circle cx="${x(p.i)}" cy="${y(val(p.v))}" r="10" fill="transparent"/><circle cx="${x(p.i)}" cy="${y(val(p.v))}" r="4" fill="white" stroke="${trialTimingColors[j]}" stroke-width="2" pointer-events="none"/></g>`).join('');}
+ const cols=trialTimingNames.map((n,i)=>trialTimingVisible.has(i+1)?`<th>${n}</th>`:'').join('');
+ return `<section id="monthlyTrialTimingTile" class="attribution-draft-card ghin-trials-chart-card full" style="position:relative;grid-column:1/-1;height:auto!important;min-height:0!important;overflow:visible!important"><div class="attribution-draft-head" style="gap:20px;flex-wrap:wrap"><div><h3>Monthly Conversion Timing</h3><p class="card-sub">How quickly did that month’s converters sign up? · ${label(rows[0].month)}–${label(rows.at(-1).month)}</p></div><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><label style="font-size:13px;color:#526b87">Year <select aria-label="Monthly conversion timing year" onchange="changeTrialTiming('year',this.value)" style="padding:7px 12px;border:1px solid #c6d5e6;border-radius:8px;color:#173d66"><option value="all">All years</option>${years.map(v=>`<option ${trialTimingYear===v?'selected':''}>${v}</option>`).join('')}</select></label><div class="attribution-chart-toggle" role="group" aria-label="Monthly conversion timing metric">${[['share','Share of conversions'],['count','Counts']].map(([v,n])=>`<button class="${trialTimingMetric===v?'active':''}" aria-pressed="${trialTimingMetric===v}" onclick="changeTrialTiming('metric','${v}')">${n}</button>`).join('')}</div></div></div><div class="monthly-timing-tooltip" role="tooltip" hidden style="position:absolute;z-index:20;max-width:240px;background:#173d66;color:white;padding:13px 16px;border-radius:10px;box-shadow:0 6px 18px #0003;font-size:13px;line-height:1.7;pointer-events:none"></div><div style="overflow-x:auto;height:auto;flex:none"><svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;min-width:650px;display:block" role="img" aria-label="Monthly conversion timing ${trialTimingMetric==='share'?'percentages':'counts'} by five elapsed-day buckets">${svg}</svg></div><div style="display:flex;justify-content:center;gap:12px 28px;flex-wrap:wrap;margin:20px 0 18px" role="group" aria-label="Monthly timing buckets">${trialTimingNames.map((n,i)=>`<button type="button" aria-pressed="${trialTimingVisible.has(i+1)}" onclick="changeTrialTiming('bucket',${i+1})" style="display:inline-flex;align-items:center;gap:9px;border:0;border-radius:0;padding:7px 0;background:transparent;color:#60758e;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;opacity:${trialTimingVisible.has(i+1)?1:.45};text-decoration:${trialTimingVisible.has(i+1)?'none':'line-through'}"><span aria-hidden="true" style="display:inline-block;flex:0 0 32px;width:32px;height:6px;border-radius:1px;background:${trialTimingColors[i]}"></span>${n}</button>`).join('')}</div><p style="text-align:center;font-size:12px;color:#60758e;margin:-8px 0 16px">(toggle groups on/off)</p><details style="margin-top:12px"><summary style="cursor:pointer;color:#173d66;font-size:12px;font-weight:700">Show data</summary><div style="overflow:auto;margin-top:14px"><table style="width:100%;font-size:12px;border-collapse:collapse" class="monthly-timing-data"><thead><tr><th>Conversion month</th><th>Total conversions</th>${cols}</tr></thead><tbody>${rows.map(d=>`<tr><th style="padding:9px;text-align:left">${label(d.month)}</th><td>${fmt(d.total)}</td>${d.buckets.filter(v=>trialTimingVisible.has(v.order)).map(v=>`<td>${(v.share*100).toFixed(1)}% · ${fmt(v.count)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="card-sub" style="font-size:12px;margin-top:18px">Grouped by conversion month, using calendar days from actual trial activation to signup. Shares total 100% across all five buckets; hiding a line does not change the denominator. Signup records are not verified paid memberships. June 2024 is the first available month.</p></details></section>`;
+}
+
 function ghinTrialConversionBucketRows() {
   const max = Math.max(...GHIN_TRIALS_CONVERSION_BUCKETS_DRAFT.map(r => r.count));
   return GHIN_TRIALS_CONVERSION_BUCKETS_DRAFT.map(r => `
@@ -8091,6 +8113,8 @@ function renderAcquisitionAttributionDraft() {
           </div>
         </div>
 
+        ${monthlyTrialTimingTile()}
+
         <div class="attribution-draft-card ghin-trials-chart-card full">
           <div class="attribution-draft-head">
             <div><h3>All AGA Trial Conversions (All Time)</h3></div>
@@ -8105,14 +8129,15 @@ function renderAcquisitionAttributionDraft() {
   const marketingCpc = marketingTotals.cpc ?? safeShare(marketingTotals.spend, marketingTotals.clicks);
   const marketingCvr = marketingTotals.cvr ?? safeShare(marketingTotals.conversions, marketingTotals.clicks);
 
+  const marketingPeriodLabel = isYtd || !(MARKETING_MONTHLY_PERFORMANCE_DRAFT || []).some(r=>r.month===selectedMonth.label) ? paidMediaCoverageLabel() : periodLabel;
   const marketingSection = `
       <div class="marketing-dashboard">
         <div class="marketing-kpis marketing-kpis-split">
           <div class="marketing-kpi-row marketing-kpi-row-primary">
-            ${attributionDetailKpi('2026 YTD Total Spend', marketingTotals.spend, `${periodLabel} media spend`, 'currency')}
-            ${attributionDetailKpi('2026 YTD Impressions', marketingTotals.impressions, `${periodLabel} impressions`)}
-            ${attributionDetailKpi('2026 YTD Clicks', marketingTotals.clicks, `${periodLabel} clicks`)}
-            ${attributionDetailKpi('2026 YTD Total Conversions', marketingTotals.conversions, `${periodLabel} paid media conversions`, null, 'marketing-kpi-highlight')}
+            ${attributionDetailKpi('2026 YTD Total Spend', marketingTotals.spend, `${marketingPeriodLabel} media spend`, 'currency')}
+            ${attributionDetailKpi('2026 YTD Impressions', marketingTotals.impressions, `${marketingPeriodLabel} impressions`)}
+            ${attributionDetailKpi('2026 YTD Clicks', marketingTotals.clicks, `${marketingPeriodLabel} clicks`)}
+            ${attributionDetailKpi('2026 YTD Total Conversions', marketingTotals.conversions, `${marketingPeriodLabel} paid media conversions`, null, 'marketing-kpi-highlight')}
           </div>
           <div class="marketing-kpi-row marketing-kpi-row-secondary">
             ${attributionDetailKpi('2026 YTD CVR', marketingCvr, 'Conversions / clicks', 'percent')}
@@ -8192,6 +8217,7 @@ function renderAcquisitionAttributionDraft() {
           </div>
           ${marketingInfluencerPerformanceTable()}
         </div>
+        <details class="gc-import-notes" style="margin:18px 0;color:#64748b;font-size:12px;line-height:1.6"><summary>Paid media data notes</summary><p>Through October 31, 2026. October workbook channel totals agree exactly with Gupta CSV: $53,001.75 spend; 3,343,153 impressions; 186,204 total clicks; 1,797 advertising-reported conversions. These are not verified paid memberships. Gupta reports 166,218 link clicks separately; charts retain total-click definitions.</p><p>January–September history is retained from prior approved sources. This workbook revises some earlier months; those revisions have not been applied. Existing September channel reconciliation differences remain: 7 conversions and 270 impressions above reported totals. Rates are calculated from aggregate counts; inconsistent workbook subtotal CPC formulas are not used. October Facebook and Instagram placements cannot be assigned to historical influencer categories, so that table remains through September. November data is not supplied.</p></details>
       </div>`;
 
   const affiliateTotalsRow = affiliateTotals();
@@ -8290,7 +8316,6 @@ function renderAcquisitionAttributionDraft() {
 
   wrap.innerHTML = `
     <div class="attribution-draft-grid">
-      ${ACQUISITION_ATTRIBUTION_SECTION === 'ghin' ? `<div class="engagement-info-callout attribution-info-callout"><span class="engagement-info-callout-icon" aria-hidden="true">ⓘ</span>Note: Metrics labeled “All” include golfers from all participating clubs, not just USGA GC members.</div>` : ``}
       ${ACQUISITION_ATTRIBUTION_SECTION === 'summary' ? summarySection : selectedDetail}
     </div>
   `;
@@ -9038,7 +9063,7 @@ function renderMembership() {
           <div class="dashboard-summary-group-title">Retention</div>
           <div class="dashboard-summary-metrics">
             ${summaryMetric("On-time renewal", fmt(ref.onTimeRenewalRate,'percent'), pointChangeMarkup(onTimeRenewalChange, `${ref.month} ${ref.year-1}`), `${ref.month} ${ref.year}`)}
-            ${summaryMetric(ref.retentionEstimated ? "12M retention (est.)" : "12M retention", fmt(ref.retentionRate,'percent'), pointChangeMarkup(rollingRetentionChange, priorReportDateLabel), `As of ${reportDateLabel}`)}
+            ${summaryMetric("12M retention", fmt(ref.retentionRate,'percent'), pointChangeMarkup(rollingRetentionChange, priorReportDateLabel), `As of ${reportDateLabel}`)}
           </div>
 
         </div>
@@ -9046,8 +9071,8 @@ function renderMembership() {
         <div class="dashboard-summary-group recovery">
           <div class="dashboard-summary-group-title">Recovery</div>
           <div class="dashboard-summary-metrics">
-            ${summaryMetric(ref.reactivationsPartial ? "Reactivations (partial)" : "Reactivations", fmt(ref.reactivations), changeMarkup(reactivationsChange, `${ref.month} ${ref.year-1}`), `${ref.month} ${ref.year}`)}
-            ${summaryMetric("Reactivations YTD (est.)", fmt(ref.ytdReactivations), changeMarkup(ytdReactivationsChange, `Jan–${ref.month} ${ref.year-1}`), `Jan through ${ref.month}`)}
+            ${summaryMetric("Reactivations", fmt(ref.reactivations), changeMarkup(reactivationsChange, `${ref.month} ${ref.year-1}`), `${ref.month} ${ref.year}`)}
+            ${summaryMetric("Reactivations YTD", fmt(ref.ytdReactivations), changeMarkup(ytdReactivationsChange, `Jan–${ref.month} ${ref.year-1}`), `Jan through ${ref.month}`)}
           </div>
 
         </div>
@@ -9056,7 +9081,7 @@ function renderMembership() {
   `;
 
   document.querySelector(".gc-import-notes")?.remove();
-  document.getElementById("membershipSection").insertAdjacentHTML('beforeend', `<details class="gc-import-notes" style="margin:18px 0;color:#64748b;font-size:12px;line-height:1.6"><summary style="cursor:pointer;font-weight:700">Data notes</summary><p>Membership snapshot: ${reportDateLabel}; activity through October 31, 2026. Counts follow the GC dashboard’s approved membership definitions.</p><p>12-month retention is a reconstructed estimate using observed November 2025 memberships plus missing memberships Active in both October and December; 1,523 memberships remain unreconciled against the historical headline. October renewal and recovery use the authorized June expiration snapshot. October recovery has 100 unclassified records; YTD recovery includes estimated early history.</p></details>`);
+  document.getElementById("membershipSection").insertAdjacentHTML('beforeend', `<details class="gc-import-notes" style="margin:18px 0;color:#64748b;font-size:12px;line-height:1.6"><summary style="cursor:pointer;font-weight:700">Data notes</summary><p>Membership snapshot: ${reportDateLabel}; completed activity through November 30, 2026 where supported. November on-time renewal uses authorized June recorded November expirations instead of September and December 2 Active-anywhere outcomes. Intervening expiration changes may affect eligibility; this substituted cohort is not directly comparable. November recovery uses the authorized November 2 expiration snapshot and may undercount early returns; November NH renewal uses authorized June expiration dates in place of September, September NH/indexed classification and December 2 Active-anywhere outcomes; intervening expiration changes may affect cohort eligibility. The substituted cohort is not comparable with the standard cohort. Counts follow the GC dashboard’s approved membership definitions.</p><p>Current rolling retention uses distinct Active golfers from the observed December 2025 file matched to Active golfers in the December 2, 2026 snapshot. Historical November 2025 reconstruction remains documented in the source archive. October renewal and recovery use the authorized June expiration snapshot. October recovery has 100 unclassified records; YTD recovery includes estimated early history.</p></details>`);
 
   document.getElementById("annualCard").innerHTML = `
     <div class="card-head">
@@ -9162,6 +9187,7 @@ function renderRetentionSection() {
 
   const renewalControls = `<div class="toggle"><button class="${renewalPref==='bar'?'active':''}" onclick="setChart('renewalCard','bar')">Bar chart</button><button class="${renewalPref==='line'?'active':''}" onclick="setChart('renewalCard','line')">Line graph</button></div>${yearToggleControls('renewalCard', ref)}`;
   const renewalCopyBits = [];
+  if(ref.renewalUnavailableReason) renewalCopyBits.push('November renewal data unavailable: the prior eligibility snapshot is missing.');
   if(onTimeChange != null) renewalCopyBits.push(`${onTimeChange >= 0 ? '+' : ''}${(onTimeChange*100).toFixed(1)} pts vs ${ref.month} ${ref.year-1}.`);
   if(ref.renewed != null && ref.upForRenewal != null) renewalCopyBits.push(`${fmt(ref.renewed)} of ${fmt(ref.upForRenewal)} golfers renewed on time.`);
   const renewalCopy = renewalCopyBits.join(' ');

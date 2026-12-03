@@ -1,10 +1,11 @@
+-- Routine monthly export: November only. Advance BOTH bounds together next month.
 -- Export ALL rows as scores_posting_mix_2026-11-02.csv.
 -- Run separately from the other monthly score query; one heavy export at a time.
--- January 2025 through October 2026; exclusive end 2026-11-01.
+-- November 2026 only; exclusive end 2026-12-01.
 -- Based on the established separate export; not database-validated in this refresh.
 WITH params AS (
-    SELECT TIMESTAMP '2025-01-01' AS start_at,
-           TIMESTAMP '2026-11-01' AS end_at
+    SELECT TIMESTAMP '2026-11-01' AS start_at,
+           TIMESTAMP '2026-12-01' AS end_at
 ),
 extract_labels AS (
     SELECT

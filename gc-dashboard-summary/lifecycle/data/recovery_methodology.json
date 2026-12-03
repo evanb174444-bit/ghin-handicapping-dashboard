@@ -487,6 +487,33 @@
       "coverageNote": "Older recorded expirations substituted with authorization; intervening changes may be invisible. Missing dates and returns before recorded expiration excluded as unclassified.",
       "definitionVersion": "expiration-grace-30-v1",
       "recoveries": 668
+    },
+    {
+      "year": 2026,
+      "monthNum": 11,
+      "estimated": false,
+      "within30Days": 490,
+      "partial": true,
+      "unclassified": 77,
+      "candidates": 1020,
+      "method": "Active status-date return, same membership, archived prior expiration more than 30 days earlier",
+      "sourceOverride": {
+        "reportMonth": "2026-12",
+        "activityMonth": "2026-11",
+        "expectedSnapshot": "2026-11-01 or earlier",
+        "usedSnapshot": "2026-11-02",
+        "sha256": "1c8197c63f1cf0cf5c027ea5941956ee3b45dc49c21aab2427357bd6860210cc",
+        "authorization": "Evan authorized adding the 27 verified October13 snapshot recoveries on December2; local only.",
+        "timingLimitation": "November2 expiration baseline supplemented only for 27 verified November1\u20132 returns using October13 saved expirations and matching membership IDs. Intervening history is incomplete; unresolved candidates remain excluded. No older-only conflicting candidates included.",
+        "supplementalSnapshot": "2026-10-13",
+        "supplementalRecoveries": 27
+      },
+      "coverageNote": "November 2026 recovery includes 426 classified using the November 2 expiration snapshot plus 27 verified November 1\u20132 returns supported by October 13 expirations and matching membership IDs. Total 453; 490 within-30-day returns and 77 unclassified candidates remain separate. Available snapshots do not establish complete intervening history; no conflicting older-only cases or imputed recoveries are included.",
+      "definitionVersion": "expiration-grace-30-v1",
+      "recoveries": 453,
+      "timingLimited": true,
+      "source": "gc_current_snapshot_2026-12-02.csv.csv",
+      "expirationSource": "November2 baseline plus verified October13 supplemental cases"
     }
   ],
   "estimatedPeriods": [

@@ -1,0 +1,25 @@
+{
+  "file": "/Users/EvanBelfi/Documents/GHIN Handicapping Dashboard/data/raw/ghin/2026-12-02/trial_conversion_timing_monthly_2024-06_through_2026-11.csv",
+  "sha256": "7c0c28f4b213556fe7b142e03582028651dbe4c4dcb8c4b2a546b79e15395710",
+  "rows": 180,
+  "months": 30,
+  "firstMonth": "2024-06",
+  "lastMonth": "2026-11",
+  "conversionRecords": 204415,
+  "bucketTotals": {
+    "First day": 82565,
+    "Next day": 11311,
+    "First week": 20136,
+    "First month": 30354,
+    "Beyond 1 month": 60049
+  },
+  "timingExceptions": 0,
+  "missingGolferIdRecords": 0,
+  "repeatedGolferDayRecords": 0,
+  "allMonthlyPartitionsAndSharesReconcile": true,
+  "cumulativeChartMatchesExactly": true,
+  "extractedAt": "2026-12-02 19:47:29.160 -0500",
+  "timezone": "America/New_York",
+  "dashboardChanged": false,
+  "published": false
+}

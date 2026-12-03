@@ -1,0 +1,107 @@
+{
+  "october": {
+    "month": "Oct",
+    "spend": 53001.75,
+    "conversions": 1797,
+    "impressions": 3343153,
+    "clicks": 186204,
+    "cpa": 29.49457429048414,
+    "ctr": 0.05569712184874578,
+    "cpc": 0.28464345556486437,
+    "cvr": 0.009650705677643874
+  },
+  "ytd": {
+    "month": "YTD",
+    "spend": 702869.75,
+    "conversions": 33440,
+    "impressions": 98423711,
+    "clicks": 2540426,
+    "cpa": 21.018832236842105,
+    "ctr": 0.02581111781082914,
+    "cpc": 0.2766739712158512,
+    "cvr": 0.013163146653356564
+  },
+  "octoberChannels": [
+    {
+      "channel": "Facebook",
+      "funnelRole": "Interest / Consideration",
+      "spend": 4290.34,
+      "conversions": 202,
+      "impressions": 414687,
+      "clicks": 20564,
+      "cpa": 21.23930693069307,
+      "ctr": 0.049589208246219436,
+      "cpc": 0.20863353433184206,
+      "cvr": 0.009822991635868509
+    },
+    {
+      "channel": "Instagram",
+      "funnelRole": "Interest / Consideration",
+      "spend": 16047.57,
+      "conversions": 286,
+      "impressions": 2018098,
+      "clicks": 153614,
+      "cpa": 56.11038461538462,
+      "ctr": 0.07611820635073223,
+      "cpc": 0.10446684546981395,
+      "cvr": 0.001861809470490971
+    },
+    {
+      "channel": "Youtube (For Action)",
+      "funnelRole": "Interest / Consideration",
+      "spend": 8406.12,
+      "conversions": 2,
+      "impressions": 715896,
+      "clicks": 428,
+      "cpa": 4203.06,
+      "ctr": 0.0005978522019958206,
+      "cpc": 19.640467289719627,
+      "cvr": 0.004672897196261682
+    },
+    {
+      "channel": "TikTok (Traffic)",
+      "funnelRole": "Interest / Consideration",
+      "spend": 172.32,
+      "conversions": 6,
+      "impressions": 67691,
+      "clicks": 1426,
+      "cpa": 28.72,
+      "ctr": 0.021066316053832856,
+      "cpc": 0.12084151472650771,
+      "cvr": 0.004207573632538569
+    },
+    {
+      "channel": "Paid Search (Google)",
+      "funnelRole": "Conversion",
+      "spend": 14037.47,
+      "conversions": 249,
+      "impressions": 76126,
+      "clicks": 5264,
+      "cpa": 56.37538152610441,
+      "ctr": 0.0691485169324541,
+      "cpc": 2.666692629179331,
+      "cvr": 0.04730243161094225
+    },
+    {
+      "channel": "Google Performance Max",
+      "funnelRole": "Conversion",
+      "spend": 10047.93,
+      "conversions": 1052,
+      "impressions": 50655,
+      "clicks": 4908,
+      "cpa": 9.551264258555133,
+      "ctr": 0.09689073141841871,
+      "cpc": 2.047255501222494,
+      "cvr": 0.2143439282803586
+    }
+  ],
+  "guptaLinkClicks": 166218,
+  "warnings": [
+    "October channels and blended totals match Gupta CSV exactly. Gupta also has166,218 link clicks; dashboard uses186,204 total clicks consistently.",
+    "October workbook subtotal CPC formulas are inconsistent; CPA/CPC/CTR/CVR recomputed from underlying counts, not sums of channel rates.",
+    "January\u2013September dashboard history preserved. New workbook revises July/August and September; not applied as an unapproved historical restatement.",
+    "Facebook/Instagram October placements do not separate influencer versus non-influencer, so influencer table retains September coverage."
+  ],
+  "priorHistoryPreserved": true,
+  "published": false
+}

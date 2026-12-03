@@ -5,8 +5,11 @@
     "publisher": "NGF / Golf Datatech",
     "measure": "United States rounds played year-over-year percentage change",
     "rawRoundCountsAvailable": false,
-    "latestMonth": "2026-09",
-    "archiveIndexSha256": "ce823033f61475cb5f064290c97f345eb7a337ed28ab5f11d8cc79d6f3b5df05"
+    "latestMonth": "2026-10",
+    "archiveIndexSha256": "ce823033f61475cb5f064290c97f345eb7a337ed28ab5f11d8cc79d6f3b5df05",
+    "latestCheckedOn": "2026-12-02",
+    "novemberReportAvailable": false,
+    "octoberValidation": "United States row page2:3.1% monthly,0.4% YTD; independent pypdf/pdfplumber extraction agrees. Cover3.4% corresponds to Public Access, not US total."
   },
   "months": [
     {
@@ -368,6 +371,14 @@
       "source": "https://www.ngf.org/wp-content/uploads/2026/11/September-2026-National-Rounds-Played-Report.pdf",
       "sourcePage": 2,
       "sha256": "9b3a76341b8a804d0e69c007fcefbba225689bfbb033d2982e4b367c09a6321d"
+    },
+    {
+      "month": "2026-10",
+      "monthlyYoy": 3.1,
+      "ytdYoy": 0.4,
+      "source": "https://www.ngf.org/wp-content/uploads/2026/11/October-2026-National-Rounds-Played-Report.pdf",
+      "sourcePage": 2,
+      "sha256": "be59254abb9d8a67da1cc6b5955d19786a667bbdb5654c2d75c9e16f31652267"
     }
   ]
 }

@@ -5376,7 +5376,7 @@ svg{height:100%;width:100%;overflow:visible}
     </div>
 
     <div class="retention-subpanel" id="retentionHandicapPanel">
-      <div class="retention-analysis-updated">Analysis updated: November 2, 2026</div>
+      <div class="retention-analysis-updated">Analysis updated: December 2, 2026</div>
       <div id="retentionHandicapAnalysis"></div>
     </div>
   </section>
@@ -5426,7 +5426,7 @@ svg{height:100%;width:100%;overflow:visible}
       <p><strong>October–December 2025 and January–April 2026 are estimated:</strong> Those files lack exact return dates. Estimates use Inactive-to-Active snapshot changes, the new expiration month, an assumed even distribution of return days, and modeled missing expiration cases. For January–April 2026, within-30-day totals are modeled by multiplying each month’s estimated longer-lapse returns by the same month’s 2025 ratio of within-30-day to longer-lapse returns. This assumes the lapse mix carries across years and accounts for short returns missed between snapshots; it is not a directly observed count. The within-30-day YTD card combines these modeled months with May–October direct counts. Unclassified later-month records remain excluded. October–December 2025 within-30-day counts remain unavailable.</p>
       <p><strong>October 2026 coverage:</strong> 668 returns were more than 30 days after the June-recorded expiration, 699 were within 30 days, and 100 cases were unclassified and excluded. June dates were substituted for the unavailable October opening snapshot; intervening expiration changes may not be visible.</p>
       <p>2026 YTD totals and club breakdowns combine the early-year estimates with later direct counts; comparisons are directional because file coverage differs. Breakdowns sum monthly results. Membership age is time since joining, not time expired. Future monthly calculations require saved expiration snapshots. Older-source substitutions and partial counts require explicit authorization. Retention and renewal calculations are separate. <a href="data/recovery_methodology.json" target="_blank" rel="noopener">Monthly counts, sources and unclassified records</a>.</p>
-    </details>
+    <p><strong>November 2026 recovery sources:</strong> November 2026 recovery includes 426 classified using the November 2 expiration snapshot plus 27 verified November 1–2 returns supported by October 13 expirations and matching membership IDs. Total 453; 490 within-30-day returns and 77 unclassified candidates remain separate. Available snapshots do not establish complete intervening history; no conflicting older-only cases or imputed recoveries are included.</p></details>
   </section>
   </div>
   <div class="tab-panel" id="tab-segmentation">
@@ -5733,6 +5733,7 @@ async function loadGhinTrialsData() {
   GHIN_TRIALS_GC_MONTHLY_DRAFT = Array.isArray(data.gcMonthly) ? data.gcMonthly : [];
   GHIN_TRIALS_GC_HISTORICAL_MONTHLY_DRAFT = Array.isArray(data.gcHistoricalMonthly) ? data.gcHistoricalMonthly : [];
   GHIN_TRIALS_CONVERSION_BUCKETS_DRAFT = data.conversionBuckets;
+  TRIAL_MONTHLY_TIMING_DATA = data.monthlyConversionTiming || [];
   GHIN_TRIALS_AGA_DRAFT = data.agaConversions;
 }
 
@@ -6004,7 +6005,7 @@ function enrich(r) {
   const priorActive = prior?.activeGolfers ?? null;
   const ytdNew = ytdSum(r.year, m, "newGolfers");
   const priorYtdNew = ytdSum(r.year - 1, m, "newGolfers");
-  const ytdReactivations = ytdSum(r.year, m, "reactivations");
+  const ytdReactivations = r.reactivations == null ? null : ytdSum(r.year, m, "reactivations");
   const priorYtdReactivations = ytdSum(r.year - 1, m, "reactivations");
   return {
     ...r,
@@ -6898,556 +6899,562 @@ function initRetentionSubtab() {
 }
 
 const HANDICAP_ANALYSIS = {
-  "reportDate": "2026-11-02",
-  "activeGolfers": 550422,
-  "nhGolfers": 25433,
+  "reportDate": "2026-12-02",
+  "activeGolfers": 554421,
+  "nhGolfers": 25729,
   "distribution": [
     {
       "label": "Plus",
-      "count": 8187,
-      "share": 1.4874042098607978
+      "count": 8220,
+      "share": 1.4826278225391896
     },
     {
       "label": "0.0 to 4.9",
-      "count": 36594,
-      "share": 6.648353445174793
+      "count": 36746,
+      "share": 6.627815324455603
     },
     {
       "label": "5.0 to 9.9",
-      "count": 100414,
-      "share": 18.24309348100185
+      "count": 100893,
+      "share": 18.197903759056747
     },
     {
       "label": "10.0 to 14.9",
-      "count": 144946,
-      "share": 26.33361311866168
+      "count": 145968,
+      "share": 26.328007056009785
     },
     {
       "label": "15.0 to 19.9",
-      "count": 120061,
-      "share": 21.81253656285541
+      "count": 121043,
+      "share": 21.832325976108407
     },
     {
       "label": "20.0 to 24.9",
-      "count": 62898,
-      "share": 11.427232196387498
+      "count": 63387,
+      "share": 11.433008489938151
     },
     {
       "label": "25.0 to 29.9",
-      "count": 28591,
-      "share": 5.19437813168805
+      "count": 28857,
+      "share": 5.204889425184111
     },
     {
       "label": "30.0 to 36.0",
-      "count": 14050,
-      "share": 2.552586924214512
+      "count": 14215,
+      "share": 2.5639360702426495
     },
     {
       "label": "36.1 to 54.0",
-      "count": 9247,
-      "share": 1.6799837215808961
+      "count": 9362,
+      "share": 1.6886084762301572
     },
     {
       "label": "NH",
-      "count": 25433,
-      "share": 4.62063652978987
+      "count": 25729,
+      "share": 4.64069723188696
     },
     {
       "label": "Unknown",
       "count": 1,
-      "share": 0.00018167878464160227
+      "share": 0.0001803683482407773
     }
   ],
   "renewal": [
     {
       "label": "10.0 to 14.9",
-      "eligible": 7946,
-      "renewed": 6681,
-      "rate": 84.08004027183489
-    },
-    {
-      "label": "15.0 to 19.9",
-      "eligible": 7120,
-      "renewed": 5931,
-      "rate": 83.3005617977528
-    },
-    {
-      "label": "5.0 to 9.9",
-      "eligible": 5030,
-      "renewed": 4169,
-      "rate": 82.88270377733599
-    },
-    {
-      "label": "30.0 to 36.0",
-      "eligible": 822,
-      "renewed": 681,
-      "rate": 82.84671532846716
-    },
-    {
-      "label": "20.0 to 24.9",
-      "eligible": 3724,
-      "renewed": 3079,
-      "rate": 82.67991407089151
+      "eligible": 5096,
+      "renewed": 4264,
+      "rate": 83.6734693877551
     },
     {
       "label": "25.0 to 29.9",
-      "eligible": 1762,
-      "renewed": 1418,
-      "rate": 80.47673098751419
+      "eligible": 1149,
+      "renewed": 956,
+      "rate": 83.20278503046127
     },
     {
-      "label": "36.1 to 54.0",
-      "eligible": 541,
-      "renewed": 428,
-      "rate": 79.11275415896488
+      "label": "20.0 to 24.9",
+      "eligible": 2511,
+      "renewed": 2061,
+      "rate": 82.07885304659499
     },
     {
-      "label": "Plus",
-      "eligible": 301,
-      "renewed": 238,
-      "rate": 79.06976744186046
+      "label": "15.0 to 19.9",
+      "eligible": 4295,
+      "renewed": 3525,
+      "rate": 82.07217694994179
+    },
+    {
+      "label": "5.0 to 9.9",
+      "eligible": 3339,
+      "renewed": 2739,
+      "rate": 82.03054806828392
     },
     {
       "label": "0.0 to 4.9",
-      "eligible": 1839,
-      "renewed": 1443,
-      "rate": 78.46655791190865
+      "eligible": 1109,
+      "renewed": 893,
+      "rate": 80.52299368800722
+    },
+    {
+      "label": "30.0 to 36.0",
+      "eligible": 525,
+      "renewed": 413,
+      "rate": 78.66666666666667
+    },
+    {
+      "label": "Plus",
+      "eligible": 227,
+      "renewed": 178,
+      "rate": 78.41409691629956
+    },
+    {
+      "label": "36.1 to 54.0",
+      "eligible": 391,
+      "renewed": 289,
+      "rate": 73.91304347826087
     },
     {
       "label": "NH",
-      "eligible": 1310,
-      "renewed": 923,
-      "rate": 70.45801526717557
+      "eligible": 876,
+      "renewed": 623,
+      "rate": 71.11872146118722
+    },
+    {
+      "label": "Unknown",
+      "eligible": 2,
+      "renewed": 1,
+      "rate": 50.0
     }
   ],
   "nhTenure": [
     {
       "label": "Less than 1 month",
-      "count": 1950,
-      "share": 7.667204026265089
+      "count": 1638,
+      "share": 6.366357029033386
     },
     {
       "label": "1 to <3 months",
-      "count": 3377,
-      "share": 13.278024613690874
+      "count": 2641,
+      "share": 10.264681876481792
     },
     {
       "label": "3 to <6 months",
-      "count": 6071,
-      "share": 23.870561868438642
+      "count": 5867,
+      "share": 22.803062691904078
     },
     {
       "label": "6 to <12 months",
-      "count": 4628,
-      "share": 18.196830889002477
+      "count": 6017,
+      "share": 23.386062419837536
     },
     {
       "label": "1 to <2 years",
-      "count": 5912,
-      "share": 23.24538984783549
+      "count": 6059,
+      "share": 23.549302343658905
     },
     {
       "label": "2 to <3 years",
-      "count": 1981,
-      "share": 7.7890929107852
+      "count": 1941,
+      "share": 7.544016479458977
     },
     {
       "label": "3 to <4 years",
-      "count": 1374,
-      "share": 5.402429913891401
+      "count": 1419,
+      "share": 5.515177426250534
     },
     {
       "label": "4+ years",
-      "count": 140,
-      "share": 0.5504659300908269
+      "count": 147,
+      "share": 0.571339733374791
     }
   ],
   "gender": [
     {
       "label": "Female",
-      "count": 3464,
-      "share": 13.620099870247316
+      "count": 3531,
+      "share": 13.723813595553656
     },
     {
       "label": "Male",
-      "count": 21969,
-      "share": 86.37990012975268
+      "count": 22198,
+      "share": 86.27618640444635
     }
   ],
   "age": [
     {
       "label": "Under 25",
-      "count": 2610,
-      "share": 11.296256221597057
+      "count": 2656,
+      "share": 11.276216353910163
     },
     {
       "label": "25 to 34",
-      "count": 4294,
-      "share": 18.584721921661977
+      "count": 4362,
+      "share": 18.51914749087204
     },
     {
       "label": "35 to 44",
-      "count": 5202,
-      "share": 22.514607227872755
+      "count": 5254,
+      "share": 22.30619003141717
     },
     {
       "label": "45 to 54",
-      "count": 3967,
-      "share": 17.169443843323958
+      "count": 4035,
+      "share": 17.130848263564577
     },
     {
       "label": "55 to 64",
-      "count": 3910,
-      "share": 16.922743994806318
+      "count": 4026,
+      "share": 17.092638193088224
     },
     {
       "label": "65+",
-      "count": 3122,
-      "share": 13.512226790737936
+      "count": 3221,
+      "share": 13.67495966714783
     }
   ],
   "associations": [
     {
       "club": "Puerto Rico",
       "nh": 37,
-      "active": 342,
-      "share": 10.818713450292398
+      "active": 352,
+      "share": 10.511363636363637
     },
     {
       "club": "Mississippi",
-      "nh": 140,
-      "active": 1684,
-      "share": 8.31353919239905
+      "nh": 139,
+      "active": 1709,
+      "share": 8.133411351667641
     },
     {
       "club": "Alaska",
       "nh": 49,
-      "active": 604,
-      "share": 8.112582781456954
+      "active": 608,
+      "share": 8.05921052631579
     },
     {
       "club": "NCGA",
-      "nh": 833,
-      "active": 10971,
-      "share": 7.59274450824902
+      "nh": 834,
+      "active": 11076,
+      "share": 7.529794149512459
     },
     {
       "club": "Vermont",
-      "nh": 48,
-      "active": 701,
-      "share": 6.847360912981455
-    },
-    {
-      "club": "Hawaii",
-      "nh": 120,
-      "active": 1866,
-      "share": 6.430868167202572
+      "nh": 47,
+      "active": 699,
+      "share": 6.723891273247497
     },
     {
       "club": "Missouri",
-      "nh": 114,
-      "active": 1773,
-      "share": 6.429780033840948
-    },
-    {
-      "club": "Wyoming State",
-      "nh": 80,
-      "active": 1312,
-      "share": 6.097560975609756
+      "nh": 117,
+      "active": 1783,
+      "share": 6.561974200785193
     },
     {
       "club": "ASGA",
-      "nh": 125,
-      "active": 2053,
-      "share": 6.088650754992694
+      "nh": 134,
+      "active": 2086,
+      "share": 6.423777564717162
     },
     {
-      "club": "West Virginia",
-      "nh": 55,
-      "active": 966,
-      "share": 5.693581780538302
+      "club": "Hawaii",
+      "nh": 116,
+      "active": 1888,
+      "share": 6.1440677966101696
     },
     {
-      "club": "Iowa",
-      "nh": 233,
-      "active": 4216,
-      "share": 5.5265654648956355
+      "club": "Wyoming State",
+      "nh": 79,
+      "active": 1314,
+      "share": 6.012176560121766
     },
     {
       "club": "Alabama",
-      "nh": 344,
-      "active": 6279,
-      "share": 5.47857939162287
+      "nh": 360,
+      "active": 6352,
+      "share": 5.667506297229219
+    },
+    {
+      "club": "West Virginia",
+      "nh": 54,
+      "active": 969,
+      "share": 5.572755417956657
     },
     {
       "club": "SCGA",
-      "nh": 1042,
-      "active": 19141,
-      "share": 5.4438117130766415
+      "nh": 1076,
+      "active": 19393,
+      "share": 5.5483937503222815
+    },
+    {
+      "club": "Iowa",
+      "nh": 232,
+      "active": 4217,
+      "share": 5.501541380128053
     },
     {
       "club": "Nevada Golf",
-      "nh": 250,
-      "active": 4631,
-      "share": 5.398402072986396
+      "nh": 254,
+      "active": 4684,
+      "share": 5.422715627668659
     },
     {
       "club": "MiamiValleyGolf",
       "nh": 48,
-      "active": 901,
-      "share": 5.327413984461709
-    },
-    {
-      "club": "GAP",
-      "nh": 1542,
-      "active": 29177,
-      "share": 5.284984748260616
-    },
-    {
-      "club": "Tennessee",
-      "nh": 616,
-      "active": 11671,
-      "share": 5.27803958529689
-    },
-    {
-      "club": "Sun Country",
-      "nh": 123,
-      "active": 2337,
-      "share": 5.2631578947368425
-    },
-    {
-      "club": "Maine",
-      "nh": 173,
-      "active": 3298,
-      "share": 5.245603395997574
-    },
-    {
-      "club": "Louisiana",
-      "nh": 245,
-      "active": 4734,
-      "share": 5.175327418673426
-    },
-    {
-      "club": "Indiana",
-      "nh": 363,
-      "active": 7026,
-      "share": 5.166524338172502
+      "active": 902,
+      "share": 5.321507760532151
     },
     {
       "club": "Utah",
-      "nh": 437,
-      "active": 8529,
-      "share": 5.123695626685426
+      "nh": 455,
+      "active": 8586,
+      "share": 5.299324481714419
+    },
+    {
+      "club": "Tennessee",
+      "nh": 619,
+      "active": 11783,
+      "share": 5.253331070185861
+    },
+    {
+      "club": "Indiana",
+      "nh": 370,
+      "active": 7055,
+      "share": 5.244507441530829
+    },
+    {
+      "club": "GAP",
+      "nh": 1531,
+      "active": 29279,
+      "share": 5.229003722804741
+    },
+    {
+      "club": "Louisiana",
+      "nh": 250,
+      "active": 4797,
+      "share": 5.211590577444236
+    },
+    {
+      "club": "Maine",
+      "nh": 170,
+      "active": 3305,
+      "share": 5.143721633888048
+    },
+    {
+      "club": "Sun Country",
+      "nh": 119,
+      "active": 2365,
+      "share": 5.031712473572939
+    },
+    {
+      "club": "Oklahoma",
+      "nh": 163,
+      "active": 3271,
+      "share": 4.98318557016203
     },
     {
       "club": "Idaho eClub",
       "nh": 210,
-      "active": 4210,
-      "share": 4.98812351543943
-    },
-    {
-      "club": "Oklahoma",
-      "nh": 160,
-      "active": 3234,
-      "share": 4.94743351886209
+      "active": 4218,
+      "share": 4.978662873399715
     },
     {
       "club": "NYSGA",
-      "nh": 272,
-      "active": 5607,
-      "share": 4.85107900838238
-    },
-    {
-      "club": "CSGA",
-      "nh": 222,
-      "active": 4577,
-      "share": 4.850338649770592
+      "nh": 276,
+      "active": 5617,
+      "share": 4.913654975965818
     },
     {
       "club": "Florida",
-      "nh": 2001,
-      "active": 42250,
-      "share": 4.736094674556213
+      "nh": 2078,
+      "active": 42885,
+      "share": 4.8455170805643
     },
     {
       "club": "Kentucky",
-      "nh": 211,
-      "active": 4464,
-      "share": 4.726702508960574
+      "nh": 215,
+      "active": 4473,
+      "share": 4.806617482673821
+    },
+    {
+      "club": "CSGA",
+      "nh": 219,
+      "active": 4584,
+      "share": 4.777486910994765
+    },
+    {
+      "club": "GSGA",
+      "nh": 1452,
+      "active": 30420,
+      "share": 4.773175542406312
     },
     {
       "club": "NH Golf",
       "nh": 196,
-      "active": 4164,
-      "share": 4.707012487992315
-    },
-    {
-      "club": "Nebraska",
-      "nh": 194,
-      "active": 4142,
-      "share": 4.683727667793336
-    },
-    {
-      "club": "GSGA",
-      "nh": 1412,
-      "active": 30188,
-      "share": 4.677355240492911
-    },
-    {
-      "club": "Montana",
-      "nh": 126,
-      "active": 2697,
-      "share": 4.671857619577308
-    },
-    {
-      "club": "NJ",
-      "nh": 403,
-      "active": 8629,
-      "share": 4.670297832889095
+      "active": 4171,
+      "share": 4.699112922560537
     },
     {
       "club": "MGA",
-      "nh": 1236,
-      "active": 26579,
-      "share": 4.650287821212236
+      "nh": 1245,
+      "active": 26677,
+      "share": 4.666941560145443
     },
     {
-      "club": "Central Links",
-      "nh": 249,
-      "active": 5437,
-      "share": 4.57973146956042
+      "club": "NJ",
+      "nh": 404,
+      "active": 8659,
+      "share": 4.665665781268045
+    },
+    {
+      "club": "Montana",
+      "nh": 125,
+      "active": 2697,
+      "share": 4.6347793845012975
+    },
+    {
+      "club": "Nebraska",
+      "nh": 192,
+      "active": 4146,
+      "share": 4.630969609261939
     },
     {
       "club": "Texas",
-      "nh": 2232,
-      "active": 48743,
-      "share": 4.579119052992224
+      "nh": 2274,
+      "active": 49388,
+      "share": 4.604357333765287
     },
     {
-      "club": "Greater Cincinnati",
-      "nh": 192,
-      "active": 4194,
-      "share": 4.577968526466381
-    },
-    {
-      "club": "Washington",
-      "nh": 557,
-      "active": 12191,
-      "share": 4.568944303174473
-    },
-    {
-      "club": "MetAmateur",
-      "nh": 269,
-      "active": 5940,
-      "share": 4.5286195286195285
+      "club": "Central Links",
+      "nh": 251,
+      "active": 5460,
+      "share": 4.597069597069597
     },
     {
       "club": "Carolinas",
-      "nh": 1425,
-      "active": 31657,
-      "share": 4.501374103673753
+      "nh": 1463,
+      "active": 32052,
+      "share": 4.564457756146262
     },
     {
-      "club": "Oregon",
-      "nh": 257,
-      "active": 5743,
-      "share": 4.475013059376632
+      "club": "MetAmateur",
+      "nh": 272,
+      "active": 5962,
+      "share": 4.562227440456223
+    },
+    {
+      "club": "Washington",
+      "nh": 556,
+      "active": 12264,
+      "share": 4.5335942596216565
+    },
+    {
+      "club": "Greater Cincinnati",
+      "nh": 190,
+      "active": 4198,
+      "share": 4.525964745116722
     },
     {
       "club": "VSGA",
-      "nh": 847,
-      "active": 18945,
-      "share": 4.470836632356822
+      "nh": 859,
+      "active": 19067,
+      "share": 4.50516599360151
+    },
+    {
+      "club": "South Dakota",
+      "nh": 65,
+      "active": 1465,
+      "share": 4.436860068259386
+    },
+    {
+      "club": "Oregon",
+      "nh": 255,
+      "active": 5781,
+      "share": 4.411001556824079
     },
     {
       "club": "Colorado State",
-      "nh": 737,
-      "active": 16620,
-      "share": 4.434416365824308
+      "nh": 734,
+      "active": 16681,
+      "share": 4.400215814399616
     },
     {
       "club": "RDGA",
       "nh": 67,
-      "active": 1542,
-      "share": 4.345006485084306
-    },
-    {
-      "club": "South Dakota",
-      "nh": 63,
-      "active": 1459,
-      "share": 4.318026045236463
+      "active": 1546,
+      "share": 4.333764553686934
     },
     {
       "club": "Wisconsin",
-      "nh": 357,
-      "active": 8371,
-      "share": 4.264723450005973
+      "nh": 361,
+      "active": 8391,
+      "share": 4.302228578238589
     },
     {
       "club": "Western Pennsylvania",
-      "nh": 386,
-      "active": 9308,
-      "share": 4.146970348087667
+      "nh": 384,
+      "active": 9334,
+      "share": 4.113991857724448
     },
     {
       "club": "RI",
-      "nh": 96,
-      "active": 2401,
-      "share": 3.9983340274885464
+      "nh": 98,
+      "active": 2403,
+      "share": 4.078235538909696
     },
     {
       "club": "Maryland-DC",
-      "nh": 462,
-      "active": 11879,
-      "share": 3.889216263995286
-    },
-    {
-      "club": "Mass Golf",
-      "nh": 852,
-      "active": 22475,
-      "share": 3.7908787541713016
+      "nh": 454,
+      "active": 11944,
+      "share": 3.8010716677829874
     },
     {
       "club": "GAM",
-      "nh": 626,
-      "active": 16686,
-      "share": 3.7516480882176677
+      "nh": 631,
+      "active": 16716,
+      "share": 3.7748265135199808
+    },
+    {
+      "club": "Mass Golf",
+      "nh": 848,
+      "active": 22514,
+      "share": 3.766545260726659
     },
     {
       "club": "Arizona",
-      "nh": 531,
-      "active": 14571,
-      "share": 3.644224830142063
+      "nh": 532,
+      "active": 14833,
+      "share": 3.5865974516281263
     },
     {
       "club": "North Dakota",
-      "nh": 111,
+      "nh": 110,
       "active": 3140,
-      "share": 3.535031847133758
+      "share": 3.5031847133757963
     },
     {
       "club": "Chicago District",
-      "nh": 648,
-      "active": 18560,
-      "share": 3.4913793103448274
+      "nh": 647,
+      "active": 18630,
+      "share": 3.4728931830381105
     },
     {
       "club": "Ohio GA",
-      "nh": 207,
-      "active": 6030,
-      "share": 3.4328358208955225
+      "nh": 201,
+      "active": 6040,
+      "share": 3.327814569536424
     },
     {
       "club": "Minnesota",
-      "nh": 335,
-      "active": 10696,
-      "share": 3.1320119670905013
+      "nh": 341,
+      "active": 10704,
+      "share": 3.1857249626307924
     },
     {
       "club": "Northern Ohio",
-      "nh": 274,
-      "active": 9119,
-      "share": 3.0047154293233906
+      "nh": 276,
+      "active": 9139,
+      "share": 3.0200240726556515
     }
   ],
   "cohorts": [
@@ -7491,32 +7498,46 @@ const HANDICAP_ANALYSIS = {
       "gapPoints": 12.29254344006183,
       "comparable": false,
       "sourceException": "Evan authorized continuing the prior older-source substitution approach on November 2, 2026. June 2026 recorded expirations replace unavailable later expiration snapshots; intervening changes are not observable."
+    },
+    {
+      "cohortMonth": "2026-10",
+      "reportMonth": "2026-12",
+      "eligibilitySnapshot": "2026-06",
+      "classificationSnapshot": "2026-09",
+      "eligible": 876,
+      "renewed": 623,
+      "notRenewed": 253,
+      "renewalRate": 0.7111872146118722,
+      "indexedRenewalRate": 0.8216929514000644,
+      "gapPoints": 11.05057367881922,
+      "comparable": false,
+      "sourceException": "Evan authorized the earlier expiration snapshot for November NH renewals on December 2, 2026; local review only. June recorded expirations substitute for September; intervening renewal/expiration changes may alter cohort eligibility. NH/indexed classification uses the September golfer-detail snapshot and outcomes use December 2 Active-anywhere status."
     }
   ],
   "latestCohort": {
-    "cohortMonth": "2026-09",
-    "reportMonth": "2026-11",
+    "cohortMonth": "2026-10",
+    "reportMonth": "2026-12",
     "eligibilitySnapshot": "2026-06",
-    "classificationSnapshot": "2026-08",
-    "eligible": 1310,
-    "renewed": 923,
-    "notRenewed": 387,
-    "renewalRate": 0.7045801526717558,
-    "indexedRenewalRate": 0.8275055870723741,
-    "gapPoints": 12.29254344006183,
+    "classificationSnapshot": "2026-09",
+    "eligible": 876,
+    "renewed": 623,
+    "notRenewed": 253,
+    "renewalRate": 0.7111872146118722,
+    "indexedRenewalRate": 0.8216929514000644,
+    "gapPoints": 11.05057367881922,
     "comparable": false,
-    "sourceException": "Evan authorized continuing the prior older-source substitution approach on November 2, 2026. June 2026 recorded expirations replace unavailable later expiration snapshots; intervening changes are not observable."
+    "sourceException": "Evan authorized the earlier expiration snapshot for November NH renewals on December 2, 2026; local review only. June recorded expirations substitute for September; intervening renewal/expiration changes may alter cohort eligibility. NH/indexed classification uses the September golfer-detail snapshot and outcomes use December 2 Active-anywhere status."
   },
-  "cohortSize": 30395,
-  "averageAge": 45.483877948495994,
-  "medianAge": 43,
-  "missingAgeShare": 9.153462037510321,
-  "averageTenure": 10.9060669209295,
-  "medianTenure": 6,
-  "underYearShare": 63.01262139739708,
-  "femaleShare": 13.620099870247316,
-  "allFemaleShare": 6.187434368539048,
-  "nonRenewalRatio": 1.712634295304362
+  "cohortSize": 19520,
+  "averageAge": 44.669567801647275,
+  "medianAge": 44.0,
+  "missingAgeShare": 8.453496055035174,
+  "averageTenure": 11.511290761397644,
+  "medianTenure": 7,
+  "underYearShare": 62.82016401725679,
+  "femaleShare": 13.723813595553656,
+  "allFemaleShare": 6.206114126268666,
+  "nonRenewalRatio": 1.6197496826731286
 };
 
 function handicapBars(rows, valueKey, valueFormatter, maxValue){
@@ -7614,7 +7635,7 @@ function renderRetentionHandicapAnalysis(){
         ${handicapBars(d.distribution,'share',row => `${row.share.toFixed(1)}%`,30)}
       </div>
       <div class="card retention-card handicap-card">
-        <div class="card-head"><div><h3>On-Time Renewal Rate by Handicap Index</h3><div class="card-sub">${cohortLabel} expirations, October renewal window, and November Active/Inactive outcome. Cohort = ${fmt(d.cohortSize)}. ${classificationLabel} Handicap Index classification; June expiration dates substituted with approval.</div></div></div>
+        <div class="card-head"><div><h3>On-Time Renewal Rate by Handicap Index</h3><div class="card-sub">${cohortLabel} expirations, November renewal window, and December 2 Active/Inactive outcome. Cohort = ${fmt(d.cohortSize)}. ${classificationLabel} Handicap Index classification; June expiration dates substituted with approval.</div></div></div>
         ${handicapBars(d.renewal,'rate',row => `${row.rate.toFixed(1)}%`,100)}
       </div>
       <div class="card retention-card handicap-card handicap-profile-card handicap-demographics-card">
@@ -7635,7 +7656,7 @@ function renderRetentionHandicapAnalysis(){
         <div class="handicap-footnote">All counts use unique active GC Golfer GHINs within each association as of ${displayDate}.</div>
       </div>
       <div class="card retention-card handicap-card handicap-renewal-outcomes-card">
-        <div class="card-head"><div><h3>${cohortLabel} NH Renewal Cohort Outcomes</h3><div class="card-sub">November Active/Inactive outcome after the October renewal window. June expiration snapshot substituted for August; this cohort is not directly comparable with the standard cohort.</div></div></div>
+        <div class="card-head"><div><h3>${cohortLabel} NH Renewal Cohort Outcomes</h3><div class="card-sub">December 2 Active/Inactive outcome after the November renewal window. June expiration snapshot substituted for September; intervening renewal or expiration changes may alter eligibility. September NH/indexed classification is retained. This cohort is not directly comparable with the standard cohort.</div></div></div>
         <div class="handicap-renewal-visual">
           <div class="handicap-renewal-donut" style="background:conic-gradient(#14395f 0 ${100*d.latestCohort.renewalRate}%,#d85a32 ${100*d.latestCohort.renewalRate}% 100%)" role="img" aria-label="${(100*d.latestCohort.renewalRate).toFixed(1)}% renewed on time and ${(100*(1-d.latestCohort.renewalRate)).toFixed(1)}% did not renew on time">
             <div><strong>${(100*d.latestCohort.renewalRate).toFixed(1)}%</strong><span>Renewed<br>on time</span></div>
@@ -7724,7 +7745,10 @@ function setAcquisitionSubtab(subtab) {
 function initAcquisitionSubtab() {
   ACQUISITION_ATTRIBUTION_PERIOD = "ytd";
   localStorage.setItem("ghin_gc_local_acquisition_attribution_period", ACQUISITION_ATTRIBUTION_PERIOD);
-  const saved = localStorage.getItem("ghin_gc_local_acquisition_subtab") || "totals";
+  // The unified dashboard route takes precedence over a previous standalone selection.
+  const requested = new URLSearchParams(location.search).get("acquisition");
+  const saved = ["totals", "attribution"].includes(requested)
+    ? requested : localStorage.getItem("ghin_gc_local_acquisition_subtab") || "totals";
   setAcquisitionSubtab(saved);
 }
 
@@ -8225,6 +8249,27 @@ function ghinGcTrialConversionsSvg() {
   `;
 }
 
+
+let TRIAL_MONTHLY_TIMING_DATA=[];
+let trialTimingYear='all',trialTimingMetric='share';
+const trialTimingVisible=new Set([1,5]);
+const trialTimingNames=['First day · 0 days','Next day · 1 day','First week · 2–7 days','First month · 8–30 days','Beyond 1 month · 31+ days'];
+const trialTimingColors=['#d56a30','#3985b2','#168b80','#b33b84','#173d66'];
+function changeTrialTiming(key,value){if(key==='year')trialTimingYear=value;else if(key==='metric')trialTimingMetric=value;else{const n=Number(value);trialTimingVisible.has(n)?trialTimingVisible.delete(n):trialTimingVisible.add(n);}document.getElementById('monthlyTrialTimingTile').outerHTML=monthlyTrialTimingTile();}
+function showMonthlyTrialTiming(event,point){const box=point.closest('#monthlyTrialTimingTile'),tip=box.querySelector('.monthly-timing-tooltip');tip.innerHTML=`<strong>${point.dataset.month}</strong><div>${point.dataset.bucket}</div><div><b>${point.dataset.share}%</b> · ${point.dataset.count} conversions</div><small>${point.dataset.total} conversions in month</small>`;tip.hidden=false;const r=box.getBoundingClientRect(),p=point.getBoundingClientRect();tip.style.left=Math.max(12,Math.min(p.left-r.left-100,r.width-260))+'px';tip.style.top=Math.max(58,p.top-r.top-115)+'px';}
+function hideMonthlyTrialTiming(point){point.closest('#monthlyTrialTimingTile').querySelector('.monthly-timing-tooltip').hidden=true;}
+function monthlyTrialTimingTile(){
+ const all=TRIAL_MONTHLY_TIMING_DATA,rows=all.filter(r=>trialTimingYear==='all'||r.month.startsWith(trialTimingYear));
+ if(!all.length)return '';
+ const label=m=>new Date(m+'T12:00:00').toLocaleDateString('en-US',{month:'short',year:'numeric'}),years=[...new Set(all.map(r=>r.month.slice(0,4)))];
+ const w=1280,h=380,l=58,r=25,t=28,b=62,values=rows.flatMap(d=>d.buckets.filter(v=>trialTimingVisible.has(v.order)).map(v=>trialTimingMetric==='share'?v.share*100:v.count));
+ const max=trialTimingMetric==='share'?Math.max(10,Math.ceil(Math.max(0,...values)/10)*10):Math.max(100,Math.ceil(Math.max(0,...values)/1000)*1000),x=i=>l+i*(w-l-r)/Math.max(1,rows.length-1),y=v=>h-b-v/max*(h-t-b),val=v=>trialTimingMetric==='share'?v.share*100:v.count;
+ let svg=Array.from({length:5},(_,i)=>{const v=max*i/4;return `<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="#e1e9f1"/><text x="${l-12}" y="${y(v)+4}" text-anchor="end" fill="#60758e" font-size="12">${trialTimingMetric==='share'?v.toFixed(0)+'%':fmt(v)}</text>`;}).join('');
+ svg+=rows.map((d,i)=>{const show=rows.length<=12||i%3===0||i===rows.length-1;return show?`<text x="${x(i)}" y="${h-b+28}" text-anchor="middle" fill="#60758e" font-size="12">${label(d.month)}</text>`:'';}).join('');
+ for(let j=0;j<5;j++){if(!trialTimingVisible.has(j+1))continue;const points=rows.map((d,i)=>({d,i,v:d.buckets.find(v=>v.order===j+1)}));svg+=`<polyline points="${points.map(p=>`${x(p.i)},${y(val(p.v))}`).join(' ')}" fill="none" stroke="${trialTimingColors[j]}" stroke-width="3"/>`+points.map(p=>`<g tabindex="0" role="button" aria-label="${label(p.d.month)}, ${trialTimingNames[j]}, ${(p.v.share*100).toFixed(1)}%, ${fmt(p.v.count)} conversions" data-month="${label(p.d.month)}" data-bucket="${trialTimingNames[j]}" data-share="${(p.v.share*100).toFixed(1)}" data-count="${fmt(p.v.count)}" data-total="${fmt(p.d.total)}" onpointerenter="showMonthlyTrialTiming(event,this)" onpointerleave="hideMonthlyTrialTiming(this)" onfocus="showMonthlyTrialTiming(event,this)" onblur="hideMonthlyTrialTiming(this)" onclick="showMonthlyTrialTiming(event,this)"><circle cx="${x(p.i)}" cy="${y(val(p.v))}" r="10" fill="transparent"/><circle cx="${x(p.i)}" cy="${y(val(p.v))}" r="4" fill="white" stroke="${trialTimingColors[j]}" stroke-width="2" pointer-events="none"/></g>`).join('');}
+ const cols=trialTimingNames.map((n,i)=>trialTimingVisible.has(i+1)?`<th>${n}</th>`:'').join('');
+ return `<section id="monthlyTrialTimingTile" class="attribution-draft-card ghin-trials-chart-card full" style="position:relative;grid-column:1/-1;height:auto!important;min-height:0!important;overflow:visible!important"><div class="attribution-draft-head" style="gap:20px;flex-wrap:wrap"><div><h3>Monthly Conversion Timing</h3><p class="card-sub">How quickly did that month’s converters sign up? · ${label(rows[0].month)}–${label(rows.at(-1).month)}</p></div><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><label style="font-size:13px;color:#526b87">Year <select aria-label="Monthly conversion timing year" onchange="changeTrialTiming('year',this.value)" style="padding:7px 12px;border:1px solid #c6d5e6;border-radius:8px;color:#173d66"><option value="all">All years</option>${years.map(v=>`<option ${trialTimingYear===v?'selected':''}>${v}</option>`).join('')}</select></label><div class="attribution-chart-toggle" role="group" aria-label="Monthly conversion timing metric">${[['share','Share of conversions'],['count','Counts']].map(([v,n])=>`<button class="${trialTimingMetric===v?'active':''}" aria-pressed="${trialTimingMetric===v}" onclick="changeTrialTiming('metric','${v}')">${n}</button>`).join('')}</div></div></div><div class="monthly-timing-tooltip" role="tooltip" hidden style="position:absolute;z-index:20;max-width:240px;background:#173d66;color:white;padding:13px 16px;border-radius:10px;box-shadow:0 6px 18px #0003;font-size:13px;line-height:1.7;pointer-events:none"></div><div style="overflow-x:auto;height:auto;flex:none"><svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;min-width:650px;display:block" role="img" aria-label="Monthly conversion timing ${trialTimingMetric==='share'?'percentages':'counts'} by five elapsed-day buckets">${svg}</svg></div><div style="display:flex;justify-content:center;gap:12px 28px;flex-wrap:wrap;margin:20px 0 18px" role="group" aria-label="Monthly timing buckets">${trialTimingNames.map((n,i)=>`<button type="button" aria-pressed="${trialTimingVisible.has(i+1)}" onclick="changeTrialTiming('bucket',${i+1})" style="display:inline-flex;align-items:center;gap:9px;border:0;border-radius:0;padding:7px 0;background:transparent;color:#60758e;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;opacity:${trialTimingVisible.has(i+1)?1:.45};text-decoration:${trialTimingVisible.has(i+1)?'none':'line-through'}"><span aria-hidden="true" style="display:inline-block;flex:0 0 32px;width:32px;height:6px;border-radius:1px;background:${trialTimingColors[i]}"></span>${n}</button>`).join('')}</div><p style="text-align:center;font-size:12px;color:#60758e;margin:-8px 0 16px">(toggle groups on/off)</p><details style="margin-top:12px"><summary style="cursor:pointer;color:#173d66;font-size:12px;font-weight:700">Show data</summary><div style="overflow:auto;margin-top:14px"><table style="width:100%;font-size:12px;border-collapse:collapse" class="monthly-timing-data"><thead><tr><th>Conversion month</th><th>Total conversions</th>${cols}</tr></thead><tbody>${rows.map(d=>`<tr><th style="padding:9px;text-align:left">${label(d.month)}</th><td>${fmt(d.total)}</td>${d.buckets.filter(v=>trialTimingVisible.has(v.order)).map(v=>`<td>${(v.share*100).toFixed(1)}% · ${fmt(v.count)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="card-sub" style="font-size:12px;margin-top:18px">Grouped by conversion month, using calendar days from actual trial activation to signup. Shares total 100% across all five buckets; hiding a line does not change the denominator. Signup records are not verified paid memberships. June 2024 is the first available month.</p></details></section>`;
+}
 
 function ghinTrialConversionBucketRows() {
   const max = Math.max(...GHIN_TRIALS_CONVERSION_BUCKETS_DRAFT.map(r => r.count));
@@ -9104,11 +9149,11 @@ function renderAcquisitionAttributionDraft() {
   const ghinKpiValues = selectedGhinTrialsKpiValues(isYtd, selectedMonth.label);
   const allSummaryPeriod = isYtd ? (GHIN_TRIALS_YEARLY_DRAFT.period || periodLabel) : periodLabel;
   const allLatest = GHIN_TRIALS_MONTHLY_DRAFT.at(-1);
-  const allLatestName = ({Oct:'October',Sep:'September',Aug:'August'})[allLatest?.label] || allLatest?.label;
+  const allLatestName = ({Nov:'November',Oct:'October',Sep:'September',Aug:'August'})[allLatest?.label] || allLatest?.label;
   const marketingRows = isYtd ? marketingYtd : marketingMonth;
   const affiliateRows = isYtd ? affiliateYtd : affiliateMonth;
   const ghinGcLatest = (GHIN_TRIALS_GC_MONTHLY_DRAFT || []).at(-1) || {};
-  const ghinGcLatestMonth = ({Oct:'October',Aug:'August',Sep:'September'})[ghinGcLatest.label] || (ghinGcLatest.label || 'Latest');
+  const ghinGcLatestMonth = ({Nov:'November',Oct:'October',Aug:'August',Sep:'September'})[ghinGcLatest.label] || (ghinGcLatest.label || 'Latest');
 
       const ghinSection = `
       <div class="ghin-trials-dashboard">
@@ -9136,15 +9181,15 @@ function renderAcquisitionAttributionDraft() {
           <span>All Conversion Data (GC + AGAs)</span>
         </div>
         <div class="ghin-trials-kpis ghin-trials-all-kpis">
-          ${attributionDetailKpi('ALL Trials Created YTD', GHIN_TRIALS_YEARLY_DRAFT.totalTrialsCreated, 'January–October 2026')}
-          ${attributionDetailKpi('ALL Trial Conversions YTD', GHIN_TRIALS_YEARLY_DRAFT.trialConversions, 'January–October 2026')}
-          ${attributionDetailKpi('ALL Conversions / Trials Created', GHIN_TRIALS_YEARLY_DRAFT.conversionRate, 'January–October activity ratio', 'percent')}
-          ${attributionDetailKpi('ALL October Conversions', allLatest.conversions, 'October 2026')}
-          ${attributionDetailKpi('ALL October Trials Created', allLatest.trials, 'October 2026')}
+          ${attributionDetailKpi('ALL Trials Created YTD', GHIN_TRIALS_YEARLY_DRAFT.totalTrialsCreated, 'January–November 2026')}
+          ${attributionDetailKpi('ALL Trial Conversions YTD', GHIN_TRIALS_YEARLY_DRAFT.trialConversions, 'January–November 2026')}
+          ${attributionDetailKpi('ALL Conversions / Trials Created', GHIN_TRIALS_YEARLY_DRAFT.conversionRate, 'January–November activity ratio', 'percent')}
+          ${attributionDetailKpi('ALL November Conversions', allLatest.conversions, 'November 2026')}
+          ${attributionDetailKpi('ALL November Trials Created', allLatest.trials, 'November 2026')}
         </div>
         <div class="attribution-draft-card ghin-trials-chart-card">
           <div class="attribution-draft-head">
-            <div><h3>All GHIN Trial Conversions by Year</h3><div class="card-sub">Prior years: full year. 2026: January–October monthly activity.</div></div>
+            <div><h3>All GHIN Trial Conversions by Year</h3><div class="card-sub">Prior years: full year. 2026: January–November monthly activity.</div></div>
           </div>
           ${ghinTrialYearOverYearTotalsSvg()}
         </div>
@@ -9164,16 +9209,18 @@ function renderAcquisitionAttributionDraft() {
 
         <div class="attribution-draft-card ghin-trials-chart-card ghin-bucket-card">
           <div class="attribution-draft-head">
-            <div><h3>All Conversions by Days in Trial</h3><div class="card-sub">All retained conversions through October 31, 2026. Calendar days from trial start to conversion.</div></div>
+            <div><h3>All Conversions by Days in Trial</h3><div class="card-sub">All retained conversions through November 30, 2026. Calendar days from trial start to conversion.</div></div>
           </div>
           <div class="attribution-detail-panel" style="background:#ffffff;border:0;padding:0;">
             ${ghinTrialConversionBucketRows()}
           </div>
         </div>
 
+        ${monthlyTrialTimingTile()}
+
         <div class="attribution-draft-card ghin-trials-chart-card full">
           <div class="attribution-draft-head">
-            <div><h3>All AGA Trial Conversions (All Time)</h3><div class="card-sub">Through October 31, 2026. Unique same-day destination candidates attributed to current club association.</div></div>
+            <div><h3>All AGA Trial Conversions (All Time)</h3><div class="card-sub">Through November 30, 2026. Distinct golfer/signup-day candidate events attributed to club association at each export; not lifetime unique golfers.</div></div>
           </div>
           ${ghinTrialAgaRows()}
         </div>
@@ -9185,14 +9232,15 @@ function renderAcquisitionAttributionDraft() {
   const marketingCpc = marketingTotals.cpc ?? safeShare(marketingTotals.spend, marketingTotals.clicks);
   const marketingCvr = marketingTotals.cvr ?? safeShare(marketingTotals.conversions, marketingTotals.clicks);
 
+  const marketingPeriodLabel = isYtd || !(MARKETING_MONTHLY_PERFORMANCE_DRAFT || []).some(r=>r.month===selectedMonth.label) ? paidMediaCoverageLabel() : periodLabel;
   const marketingSection = `
       <div class="marketing-dashboard">
         <div class="marketing-kpis marketing-kpis-split">
           <div class="marketing-kpi-row marketing-kpi-row-primary">
-            ${attributionDetailKpi('2026 YTD Total Spend', marketingTotals.spend, `${periodLabel} media spend`, 'currency')}
-            ${attributionDetailKpi('2026 YTD Impressions', marketingTotals.impressions, `${periodLabel} impressions`)}
-            ${attributionDetailKpi('2026 YTD Clicks', marketingTotals.clicks, `${periodLabel} clicks`)}
-            ${attributionDetailKpi('2026 YTD Total Conversions', marketingTotals.conversions, `${periodLabel} paid media conversions`, null, 'marketing-kpi-highlight')}
+            ${attributionDetailKpi('2026 YTD Total Spend', marketingTotals.spend, `${marketingPeriodLabel} media spend`, 'currency')}
+            ${attributionDetailKpi('2026 YTD Impressions', marketingTotals.impressions, `${marketingPeriodLabel} impressions`)}
+            ${attributionDetailKpi('2026 YTD Clicks', marketingTotals.clicks, `${marketingPeriodLabel} clicks`)}
+            ${attributionDetailKpi('2026 YTD Total Conversions', marketingTotals.conversions, `${marketingPeriodLabel} paid media conversions`, null, 'marketing-kpi-highlight')}
           </div>
           <div class="marketing-kpi-row marketing-kpi-row-secondary">
             ${attributionDetailKpi('2026 YTD CVR', marketingCvr, 'Conversions / clicks', 'percent')}
@@ -9272,6 +9320,7 @@ function renderAcquisitionAttributionDraft() {
           </div>
           ${marketingInfluencerPerformanceTable()}
         </div>
+        <details class="gc-import-notes" style="margin:18px 0;color:#64748b;font-size:12px;line-height:1.6"><summary>Paid media data notes</summary><p>Through October 31, 2026. October workbook channel totals agree exactly with Gupta CSV: $53,001.75 spend; 3,343,153 impressions; 186,204 total clicks; 1,797 advertising-reported conversions. These are not verified paid memberships. Gupta reports 166,218 link clicks separately; charts retain total-click definitions.</p><p>January–September history is retained from prior approved sources. This workbook revises some earlier months; those revisions have not been applied. Existing September channel reconciliation differences remain: 7 conversions and 270 impressions above reported totals. Rates are calculated from aggregate counts; inconsistent workbook subtotal CPC formulas are not used. October Facebook and Instagram placements cannot be assigned to historical influencer categories, so that table remains through September. November data is not supplied.</p></details>
       </div>`;
 
   const affiliateTotalsRow = affiliateTotals();
@@ -9369,7 +9418,6 @@ function renderAcquisitionAttributionDraft() {
 
   wrap.innerHTML = `
     <div class="attribution-draft-grid">
-      ${ACQUISITION_ATTRIBUTION_SECTION === 'ghin' ? `<div class="engagement-info-callout attribution-info-callout"><span class="engagement-info-callout-icon" aria-hidden="true">ⓘ</span>Note: Metrics labeled “All” include golfers from all participating clubs, not just USGA GC members.</div>` : ``}
       ${ACQUISITION_ATTRIBUTION_SECTION === 'summary' ? summarySection : selectedDetail}
     </div>
   `;
@@ -10030,6 +10078,7 @@ function membershipYoyGrowthChart(ref) {
 }
 
 function membershipDriverContributionChart(ref) {
+  if(ref?.reactivations == null) return '<h3>What Is Driving Incremental Membership Growth?</h3><p>November growth contributions are unavailable until November recovery can be calculated. Prior monthly results remain in the source history.</p>';
   const rows=[];
   for(let month=1;month<=monthNum(ref.month);month++) {
     const current=BY_YEAR_MONTH[`${ref.year}-${month}`];
@@ -10431,7 +10480,7 @@ function renderMembership() {
           <div class="dashboard-summary-group-title">Retention</div>
           <div class="dashboard-summary-metrics">
             ${summaryMetric("On-time renewal", fmt(ref.onTimeRenewalRate,'percent'), pointChangeMarkup(onTimeRenewalChange, `${ref.month} ${ref.year-1}`), `${ref.month} ${ref.year}`)}
-            ${summaryMetric(ref.retentionEstimated ? "12M retention (est.)" : "12M retention", fmt(ref.retentionRate,'percent'), pointChangeMarkup(rollingRetentionChange, priorReportDateLabel), `As of ${reportDateLabel}`)}
+            ${summaryMetric("12M retention", fmt(ref.retentionRate,'percent'), pointChangeMarkup(rollingRetentionChange, priorReportDateLabel), `As of ${reportDateLabel}`)}
           </div>
           <a class="dashboard-summary-link" onclick="setTab('retention')">Open Retention →</a>
         </div>
@@ -10439,8 +10488,8 @@ function renderMembership() {
         <div class="dashboard-summary-group recovery">
           <div class="dashboard-summary-group-title">Recovery</div>
           <div class="dashboard-summary-metrics">
-            ${summaryMetric(ref.reactivationsEstimated ? "Reactivations (est.)" : "Reactivations (file count)", fmt(ref.reactivations), changeMarkup(reactivationsChange, `${ref.month} ${ref.year-1}`), `${ref.month} ${ref.year}`)}
-            ${summaryMetric(hasEstimatedRecoveries(ref) ? "Reactivations YTD (est.)" : "Reactivations YTD", fmt(ref.ytdReactivations), changeMarkup(ytdReactivationsChange, `Jan–${ref.month} ${ref.year-1}`), `Jan through ${ref.month}`)}
+            ${summaryMetric("Reactivations", fmt(ref.reactivations), changeMarkup(reactivationsChange, `${ref.month} ${ref.year-1}`), `${ref.month} ${ref.year}`)}
+            ${summaryMetric("Reactivations YTD", fmt(ref.ytdReactivations), changeMarkup(ytdReactivationsChange, `Jan–${ref.month} ${ref.year-1}`), `Jan through ${ref.month}`)}
           </div>
           <a class="dashboard-summary-link" onclick="setTab('recovery')">Open Recovery →</a>
         </div>
@@ -10620,9 +10669,10 @@ function renderRetentionSection() {
   const renewalControls = `<div class="toggle"><button class="${renewalPref==='bar'?'active':''}" onclick="setChart('renewalCard','bar')">Bar chart</button><button class="${renewalPref==='line'?'active':''}" onclick="setChart('renewalCard','line')">Line graph</button></div>${yearToggleControls('renewalCard', ref)}`;
   const methodologyNotes = [];
   const renewalCopyBits = [];
+  if(ref.renewalUnavailableReason) renewalCopyBits.push('November renewal data unavailable: the prior eligibility snapshot is missing.');
   if(onTimeChange != null) renewalCopyBits.push(`${onTimeChange >= 0 ? '+' : ''}${(onTimeChange*100).toFixed(1)} pts vs ${ref.month} ${ref.year-1}.`);
   if(ref.renewed != null && ref.upForRenewal != null) renewalCopyBits.push(`${fmt(ref.renewed)} of ${fmt(ref.upForRenewal)} golfers renewed on time.`);
-  if(ref.renewalSourceException) methodologyNotes.push(`Eligibility uses the June 2026 expiration snapshot in place of August; intervening changes may be missed.`);
+  if(ref.renewalSourceException) methodologyNotes.push(`Eligibility uses the June 2026 expiration snapshot in place of ${ref.renewalExpectedSnapshot?.startsWith('2026-09')?'September':'August'}; intervening changes may be missed. Substituted cohorts are not directly comparable.`);
   const renewalCopy = renewalCopyBits.join(' ');
   const renewalKpis = richKpiBlock([
     {label:'On time renewal rate', value:ref.onTimeRenewalRate, format:'percent', changeHtml:kpiPointChangeMarkup(onTimeChange, `${ref.month === 'September' ? 'Sept.' : ref.month.slice(0,3) + '.'} '${String(ref.year-1).slice(2)}`), sub:''},
@@ -10639,19 +10689,21 @@ function renderRetentionSection() {
 
   const retentionControls = `<div class="toggle"><button class="${retentionPref==='bar'?'active':''}" onclick="setChart('retentionCard','bar')">Bar chart</button><button class="${retentionPref==='line'?'active':''}" onclick="setChart('retentionCard','line')">Line graph</button></div>${yearToggleControls('retentionCard', ref)}`;
   const retentionCopyBits = [];
+  if(ref.renewalUnavailableReason) methodologyNotes.push(ref.renewalUnavailableReason);
+  if(ref.recoveryCoverageNote) methodologyNotes.push(ref.recoveryCoverageNote);
   if(rollingChange != null) retentionCopyBits.push(`${rollingChange >= 0 ? '+' : ''}${(rollingChange*100).toFixed(1)} pts vs ${priorYearSnapshotCompact}.`);
   if(ref.retentionEstimated) methodologyNotes.push('Reconstructed estimate: observed November 2025 memberships plus missing memberships Active in both October and December. Assumes continuous activity between snapshots; 1,523 memberships remain unreconciled against the historical headline.');
   if(ref.retainedGolfers != null && ref.priorYearActiveGolfers != null) methodologyNotes.push(`Equivalent to ${fmt(ref.retainedGolfers)} retained golfers from the prior-year active base of ${fmt(ref.priorYearActiveGolfers)}.`);
   const retentionCopy = retentionCopyBits.join(' ');
   const retentionKpis = richKpiBlock([
-    {label:ref.retentionEstimated ? '12M retention (est.)' : '12M retention', value:ref.retentionRate, format:'percent', changeHtml:splitRetentionChange(kpiPointChangeMarkup(rollingChange, priorYearSnapshotCompact)), sub:''},
+    {label:'12M retention', value:ref.retentionRate, format:'percent', changeHtml:splitRetentionChange(kpiPointChangeMarkup(rollingChange, priorYearSnapshotCompact)), sub:''},
     {label:'Up for renewal (last 12 mos.)', value:ref.priorYearActiveGolfers, format:'count', changeHtml:splitRetentionChange(kpiChangeMarkup(relChange(ref.priorYearActiveGolfers, priorYearRow?.priorYearActiveGolfers), `${priorCohortBaseCompact} base`)), sub:''},
     {label:'Retained golfers', value:ref.retainedGolfers, format:'count', changeHtml:splitRetentionChange(kpiChangeMarkup(retainedChange, 'prior 12M cohort')), sub:''},
     {label:'Not renewed', value:retentionNotRenewed, format:'count', changeHtml:splitRetentionChange(kpiChangeMarkup(relChange(retentionNotRenewed, priorRetentionNotRenewed), 'prior 12M cohort')), sub:''}
   ]);
 
   retentionCard.innerHTML = `
-    ${acquisitionStoryHeader(ref.retentionEstimated ? '12-Month Rolling Retention — Estimate' : '12-Month Rolling Retention', fmt(ref.retentionRate, 'percent'), ref.retentionEstimated ? '12-MONTH RETENTION ESTIMATE' : '12-MONTH ROLLING RETENTION', retentionCopy, retentionControls)}
+    ${acquisitionStoryHeader('12-Month Rolling Retention', fmt(ref.retentionRate, 'percent'), '12-MONTH ROLLING RETENTION', retentionCopy, retentionControls)}
     ${retentionKpis}
     ${genericChart(retentionRows, 'retentionRate', retentionPref, 'percent')}
   `;
@@ -15624,7 +15676,6 @@ setTab=function(view){
  if(view==='get-a-handicap'||view==='associations'){parent.postMessage({type:'ghin-gc-existing-route',route:view},location.origin);return;}
  if(!UNIFIED_GC_VIEWS.includes(view))return;
  originalUnifiedSetTab(view);
- if(view==='acquisition')setAcquisitionSubtab('totals');
  parent.postMessage({type:'ghin-gc-lifecycle-view',view},location.origin);
 };
 initTabs=function(){setTab(UNIFIED_GC_VIEWS.includes(UNIFIED_GC_REQUEST)?UNIFIED_GC_REQUEST:'summary');};
@@ -15632,10 +15683,3 @@ initTabs=function(){setTab(UNIFIED_GC_VIEWS.includes(UNIFIED_GC_REQUEST)?UNIFIED
 <script src="../ghin-footer-bridge.js"></script>
 
 <style>.acquisition-secondary-head{display:none!important}</style>
-<script>
-const unifiedAcquisitionPanel=()=>new URLSearchParams(location.search).get('acquisition')==='attribution'?'attribution':'totals';
-const originalUnifiedAcquisitionInit=initAcquisitionSubtab;
-initAcquisitionSubtab=function(){originalUnifiedAcquisitionInit();setAcquisitionSubtab(unifiedAcquisitionPanel());};
-const originalUnifiedAcquisitionTab=setTab;
-setTab=function(view){originalUnifiedAcquisitionTab(view);if(view==='acquisition')setAcquisitionSubtab(unifiedAcquisitionPanel());};
-</script>

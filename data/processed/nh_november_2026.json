@@ -1,0 +1,93 @@
+{
+  "reportingActivityMonth": "2026-11",
+  "outcomeSnapshot": "2026-12-02",
+  "latestCohort": {
+    "cohortMonth": "2026-10",
+    "reportMonth": "2026-12",
+    "eligibilitySnapshot": "2026-06",
+    "classificationSnapshot": "2026-09",
+    "eligible": 876,
+    "renewed": 623,
+    "notRenewed": 253,
+    "renewalRate": 0.7111872146118722,
+    "indexedRenewalRate": 0.8216929514000644,
+    "gapPoints": 11.05057367881922,
+    "comparable": false,
+    "sourceException": "Evan authorized the earlier expiration snapshot for November NH renewals on December 2, 2026; local review only. June recorded expirations substitute for September; intervening renewal/expiration changes may alter cohort eligibility. NH/indexed classification uses the September golfer-detail snapshot and outcomes use December 2 Active-anywhere status."
+  },
+  "renewalBands": [
+    {
+      "label": "10.0 to 14.9",
+      "eligible": 5096,
+      "renewed": 4264,
+      "rate": 83.6734693877551
+    },
+    {
+      "label": "25.0 to 29.9",
+      "eligible": 1149,
+      "renewed": 956,
+      "rate": 83.20278503046127
+    },
+    {
+      "label": "20.0 to 24.9",
+      "eligible": 2511,
+      "renewed": 2061,
+      "rate": 82.07885304659499
+    },
+    {
+      "label": "15.0 to 19.9",
+      "eligible": 4295,
+      "renewed": 3525,
+      "rate": 82.07217694994179
+    },
+    {
+      "label": "5.0 to 9.9",
+      "eligible": 3339,
+      "renewed": 2739,
+      "rate": 82.03054806828392
+    },
+    {
+      "label": "0.0 to 4.9",
+      "eligible": 1109,
+      "renewed": 893,
+      "rate": 80.52299368800722
+    },
+    {
+      "label": "30.0 to 36.0",
+      "eligible": 525,
+      "renewed": 413,
+      "rate": 78.66666666666667
+    },
+    {
+      "label": "Plus",
+      "eligible": 227,
+      "renewed": 178,
+      "rate": 78.41409691629956
+    },
+    {
+      "label": "36.1 to 54.0",
+      "eligible": 391,
+      "renewed": 289,
+      "rate": 73.91304347826087
+    },
+    {
+      "label": "NH",
+      "eligible": 876,
+      "renewed": 623,
+      "rate": 71.11872146118722
+    },
+    {
+      "label": "Unknown",
+      "eligible": 2,
+      "renewed": 1,
+      "rate": 50.0
+    }
+  ],
+  "sourceHashes": {
+    "/Users/EvanBelfi/Documents/GHIN Handicapping Dashboard/output/gc_refresh_2026_12_02/data/raw/2026-09/Three-Months-Prior_GC Golfer Clubs.csv": "28b699e9ef1826eaf27fdd19c2d6ab5dccc2eb5f7772f3760d1fa582c4cdb514",
+    "/Users/EvanBelfi/Documents/GHIN Handicapping Dashboard/output/nh_november_2026/data/raw/2026-09/Current Month_Golfer Detail.csv": "af949442e3abcbdd6e2141f0ba4f4e2f8318dc56810d2e93923885dbeb568bbc",
+    "/Users/EvanBelfi/Documents/GHIN Handicapping Dashboard/output/nh_november_2026/data/raw/2026-12/Current Month_Golfer Detail.csv": "bb7c222ab6fff3a04f7ebccecea1be53f66a2f75242a8e13b6ab55d3d0b2cefa"
+  },
+  "priorCohortsPreserved": true,
+  "published": false
+}

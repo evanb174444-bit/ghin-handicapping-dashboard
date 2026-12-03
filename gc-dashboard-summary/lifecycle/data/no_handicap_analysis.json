@@ -1,0 +1,641 @@
+{
+  "reportDate": "2026-12-02",
+  "activeGolfers": 554421,
+  "nhGolfers": 25729,
+  "distribution": [
+    {
+      "label": "Plus",
+      "count": 8220,
+      "share": 1.4826278225391896
+    },
+    {
+      "label": "0.0 to 4.9",
+      "count": 36746,
+      "share": 6.627815324455603
+    },
+    {
+      "label": "5.0 to 9.9",
+      "count": 100893,
+      "share": 18.197903759056747
+    },
+    {
+      "label": "10.0 to 14.9",
+      "count": 145968,
+      "share": 26.328007056009785
+    },
+    {
+      "label": "15.0 to 19.9",
+      "count": 121043,
+      "share": 21.832325976108407
+    },
+    {
+      "label": "20.0 to 24.9",
+      "count": 63387,
+      "share": 11.433008489938151
+    },
+    {
+      "label": "25.0 to 29.9",
+      "count": 28857,
+      "share": 5.204889425184111
+    },
+    {
+      "label": "30.0 to 36.0",
+      "count": 14215,
+      "share": 2.5639360702426495
+    },
+    {
+      "label": "36.1 to 54.0",
+      "count": 9362,
+      "share": 1.6886084762301572
+    },
+    {
+      "label": "NH",
+      "count": 25729,
+      "share": 4.64069723188696
+    },
+    {
+      "label": "Unknown",
+      "count": 1,
+      "share": 0.0001803683482407773
+    }
+  ],
+  "renewal": [
+    {
+      "label": "10.0 to 14.9",
+      "eligible": 5096,
+      "renewed": 4264,
+      "rate": 83.6734693877551
+    },
+    {
+      "label": "25.0 to 29.9",
+      "eligible": 1149,
+      "renewed": 956,
+      "rate": 83.20278503046127
+    },
+    {
+      "label": "20.0 to 24.9",
+      "eligible": 2511,
+      "renewed": 2061,
+      "rate": 82.07885304659499
+    },
+    {
+      "label": "15.0 to 19.9",
+      "eligible": 4295,
+      "renewed": 3525,
+      "rate": 82.07217694994179
+    },
+    {
+      "label": "5.0 to 9.9",
+      "eligible": 3339,
+      "renewed": 2739,
+      "rate": 82.03054806828392
+    },
+    {
+      "label": "0.0 to 4.9",
+      "eligible": 1109,
+      "renewed": 893,
+      "rate": 80.52299368800722
+    },
+    {
+      "label": "30.0 to 36.0",
+      "eligible": 525,
+      "renewed": 413,
+      "rate": 78.66666666666667
+    },
+    {
+      "label": "Plus",
+      "eligible": 227,
+      "renewed": 178,
+      "rate": 78.41409691629956
+    },
+    {
+      "label": "36.1 to 54.0",
+      "eligible": 391,
+      "renewed": 289,
+      "rate": 73.91304347826087
+    },
+    {
+      "label": "NH",
+      "eligible": 876,
+      "renewed": 623,
+      "rate": 71.11872146118722
+    },
+    {
+      "label": "Unknown",
+      "eligible": 2,
+      "renewed": 1,
+      "rate": 50.0
+    }
+  ],
+  "nhTenure": [
+    {
+      "label": "Less than 1 month",
+      "count": 1638,
+      "share": 6.366357029033386
+    },
+    {
+      "label": "1 to <3 months",
+      "count": 2641,
+      "share": 10.264681876481792
+    },
+    {
+      "label": "3 to <6 months",
+      "count": 5867,
+      "share": 22.803062691904078
+    },
+    {
+      "label": "6 to <12 months",
+      "count": 6017,
+      "share": 23.386062419837536
+    },
+    {
+      "label": "1 to <2 years",
+      "count": 6059,
+      "share": 23.549302343658905
+    },
+    {
+      "label": "2 to <3 years",
+      "count": 1941,
+      "share": 7.544016479458977
+    },
+    {
+      "label": "3 to <4 years",
+      "count": 1419,
+      "share": 5.515177426250534
+    },
+    {
+      "label": "4+ years",
+      "count": 147,
+      "share": 0.571339733374791
+    }
+  ],
+  "gender": [
+    {
+      "label": "Female",
+      "count": 3531,
+      "share": 13.723813595553656
+    },
+    {
+      "label": "Male",
+      "count": 22198,
+      "share": 86.27618640444635
+    }
+  ],
+  "age": [
+    {
+      "label": "Under 25",
+      "count": 2656,
+      "share": 11.276216353910163
+    },
+    {
+      "label": "25 to 34",
+      "count": 4362,
+      "share": 18.51914749087204
+    },
+    {
+      "label": "35 to 44",
+      "count": 5254,
+      "share": 22.30619003141717
+    },
+    {
+      "label": "45 to 54",
+      "count": 4035,
+      "share": 17.130848263564577
+    },
+    {
+      "label": "55 to 64",
+      "count": 4026,
+      "share": 17.092638193088224
+    },
+    {
+      "label": "65+",
+      "count": 3221,
+      "share": 13.67495966714783
+    }
+  ],
+  "associations": [
+    {
+      "club": "Puerto Rico",
+      "nh": 37,
+      "active": 352,
+      "share": 10.511363636363637
+    },
+    {
+      "club": "Mississippi",
+      "nh": 139,
+      "active": 1709,
+      "share": 8.133411351667641
+    },
+    {
+      "club": "Alaska",
+      "nh": 49,
+      "active": 608,
+      "share": 8.05921052631579
+    },
+    {
+      "club": "NCGA",
+      "nh": 834,
+      "active": 11076,
+      "share": 7.529794149512459
+    },
+    {
+      "club": "Vermont",
+      "nh": 47,
+      "active": 699,
+      "share": 6.723891273247497
+    },
+    {
+      "club": "Missouri",
+      "nh": 117,
+      "active": 1783,
+      "share": 6.561974200785193
+    },
+    {
+      "club": "ASGA",
+      "nh": 134,
+      "active": 2086,
+      "share": 6.423777564717162
+    },
+    {
+      "club": "Hawaii",
+      "nh": 116,
+      "active": 1888,
+      "share": 6.1440677966101696
+    },
+    {
+      "club": "Wyoming State",
+      "nh": 79,
+      "active": 1314,
+      "share": 6.012176560121766
+    },
+    {
+      "club": "Alabama",
+      "nh": 360,
+      "active": 6352,
+      "share": 5.667506297229219
+    },
+    {
+      "club": "West Virginia",
+      "nh": 54,
+      "active": 969,
+      "share": 5.572755417956657
+    },
+    {
+      "club": "SCGA",
+      "nh": 1076,
+      "active": 19393,
+      "share": 5.5483937503222815
+    },
+    {
+      "club": "Iowa",
+      "nh": 232,
+      "active": 4217,
+      "share": 5.501541380128053
+    },
+    {
+      "club": "Nevada Golf",
+      "nh": 254,
+      "active": 4684,
+      "share": 5.422715627668659
+    },
+    {
+      "club": "MiamiValleyGolf",
+      "nh": 48,
+      "active": 902,
+      "share": 5.321507760532151
+    },
+    {
+      "club": "Utah",
+      "nh": 455,
+      "active": 8586,
+      "share": 5.299324481714419
+    },
+    {
+      "club": "Tennessee",
+      "nh": 619,
+      "active": 11783,
+      "share": 5.253331070185861
+    },
+    {
+      "club": "Indiana",
+      "nh": 370,
+      "active": 7055,
+      "share": 5.244507441530829
+    },
+    {
+      "club": "GAP",
+      "nh": 1531,
+      "active": 29279,
+      "share": 5.229003722804741
+    },
+    {
+      "club": "Louisiana",
+      "nh": 250,
+      "active": 4797,
+      "share": 5.211590577444236
+    },
+    {
+      "club": "Maine",
+      "nh": 170,
+      "active": 3305,
+      "share": 5.143721633888048
+    },
+    {
+      "club": "Sun Country",
+      "nh": 119,
+      "active": 2365,
+      "share": 5.031712473572939
+    },
+    {
+      "club": "Oklahoma",
+      "nh": 163,
+      "active": 3271,
+      "share": 4.98318557016203
+    },
+    {
+      "club": "Idaho eClub",
+      "nh": 210,
+      "active": 4218,
+      "share": 4.978662873399715
+    },
+    {
+      "club": "NYSGA",
+      "nh": 276,
+      "active": 5617,
+      "share": 4.913654975965818
+    },
+    {
+      "club": "Florida",
+      "nh": 2078,
+      "active": 42885,
+      "share": 4.8455170805643
+    },
+    {
+      "club": "Kentucky",
+      "nh": 215,
+      "active": 4473,
+      "share": 4.806617482673821
+    },
+    {
+      "club": "CSGA",
+      "nh": 219,
+      "active": 4584,
+      "share": 4.777486910994765
+    },
+    {
+      "club": "GSGA",
+      "nh": 1452,
+      "active": 30420,
+      "share": 4.773175542406312
+    },
+    {
+      "club": "NH Golf",
+      "nh": 196,
+      "active": 4171,
+      "share": 4.699112922560537
+    },
+    {
+      "club": "MGA",
+      "nh": 1245,
+      "active": 26677,
+      "share": 4.666941560145443
+    },
+    {
+      "club": "NJ",
+      "nh": 404,
+      "active": 8659,
+      "share": 4.665665781268045
+    },
+    {
+      "club": "Montana",
+      "nh": 125,
+      "active": 2697,
+      "share": 4.6347793845012975
+    },
+    {
+      "club": "Nebraska",
+      "nh": 192,
+      "active": 4146,
+      "share": 4.630969609261939
+    },
+    {
+      "club": "Texas",
+      "nh": 2274,
+      "active": 49388,
+      "share": 4.604357333765287
+    },
+    {
+      "club": "Central Links",
+      "nh": 251,
+      "active": 5460,
+      "share": 4.597069597069597
+    },
+    {
+      "club": "Carolinas",
+      "nh": 1463,
+      "active": 32052,
+      "share": 4.564457756146262
+    },
+    {
+      "club": "MetAmateur",
+      "nh": 272,
+      "active": 5962,
+      "share": 4.562227440456223
+    },
+    {
+      "club": "Washington",
+      "nh": 556,
+      "active": 12264,
+      "share": 4.5335942596216565
+    },
+    {
+      "club": "Greater Cincinnati",
+      "nh": 190,
+      "active": 4198,
+      "share": 4.525964745116722
+    },
+    {
+      "club": "VSGA",
+      "nh": 859,
+      "active": 19067,
+      "share": 4.50516599360151
+    },
+    {
+      "club": "South Dakota",
+      "nh": 65,
+      "active": 1465,
+      "share": 4.436860068259386
+    },
+    {
+      "club": "Oregon",
+      "nh": 255,
+      "active": 5781,
+      "share": 4.411001556824079
+    },
+    {
+      "club": "Colorado State",
+      "nh": 734,
+      "active": 16681,
+      "share": 4.400215814399616
+    },
+    {
+      "club": "RDGA",
+      "nh": 67,
+      "active": 1546,
+      "share": 4.333764553686934
+    },
+    {
+      "club": "Wisconsin",
+      "nh": 361,
+      "active": 8391,
+      "share": 4.302228578238589
+    },
+    {
+      "club": "Western Pennsylvania",
+      "nh": 384,
+      "active": 9334,
+      "share": 4.113991857724448
+    },
+    {
+      "club": "RI",
+      "nh": 98,
+      "active": 2403,
+      "share": 4.078235538909696
+    },
+    {
+      "club": "Maryland-DC",
+      "nh": 454,
+      "active": 11944,
+      "share": 3.8010716677829874
+    },
+    {
+      "club": "GAM",
+      "nh": 631,
+      "active": 16716,
+      "share": 3.7748265135199808
+    },
+    {
+      "club": "Mass Golf",
+      "nh": 848,
+      "active": 22514,
+      "share": 3.766545260726659
+    },
+    {
+      "club": "Arizona",
+      "nh": 532,
+      "active": 14833,
+      "share": 3.5865974516281263
+    },
+    {
+      "club": "North Dakota",
+      "nh": 110,
+      "active": 3140,
+      "share": 3.5031847133757963
+    },
+    {
+      "club": "Chicago District",
+      "nh": 647,
+      "active": 18630,
+      "share": 3.4728931830381105
+    },
+    {
+      "club": "Ohio GA",
+      "nh": 201,
+      "active": 6040,
+      "share": 3.327814569536424
+    },
+    {
+      "club": "Minnesota",
+      "nh": 341,
+      "active": 10704,
+      "share": 3.1857249626307924
+    },
+    {
+      "club": "Northern Ohio",
+      "nh": 276,
+      "active": 9139,
+      "share": 3.0200240726556515
+    }
+  ],
+  "cohorts": [
+    {
+      "cohortMonth": "2026-07",
+      "reportMonth": "2026-09",
+      "eligibilitySnapshot": "2026-06",
+      "classificationSnapshot": "2026-06",
+      "eligible": 2167,
+      "renewed": 1556,
+      "notRenewed": 611,
+      "renewalRate": 0.7180433779418551,
+      "indexedRenewalRate": 0.8448392374448712,
+      "gapPoints": 12.679585950301608,
+      "comparable": true
+    },
+    {
+      "cohortMonth": "2026-08",
+      "reportMonth": "2026-10",
+      "eligibilitySnapshot": "2026-06",
+      "classificationSnapshot": "2026-07",
+      "eligible": 2010,
+      "renewed": 1451,
+      "notRenewed": 559,
+      "renewalRate": 0.7218905472636816,
+      "indexedRenewalRate": 0.8392330383480826,
+      "gapPoints": 11.734249108440098,
+      "comparable": false,
+      "sourceException": "June 1 expiration-date snapshot substituted for July 1 with Evan\u2019s authorization."
+    },
+    {
+      "cohortMonth": "2026-09",
+      "reportMonth": "2026-11",
+      "eligibilitySnapshot": "2026-06",
+      "classificationSnapshot": "2026-08",
+      "eligible": 1310,
+      "renewed": 923,
+      "notRenewed": 387,
+      "renewalRate": 0.7045801526717558,
+      "indexedRenewalRate": 0.8275055870723741,
+      "gapPoints": 12.29254344006183,
+      "comparable": false,
+      "sourceException": "Evan authorized continuing the prior older-source substitution approach on November 2, 2026. June 2026 recorded expirations replace unavailable later expiration snapshots; intervening changes are not observable."
+    },
+    {
+      "cohortMonth": "2026-10",
+      "reportMonth": "2026-12",
+      "eligibilitySnapshot": "2026-06",
+      "classificationSnapshot": "2026-09",
+      "eligible": 876,
+      "renewed": 623,
+      "notRenewed": 253,
+      "renewalRate": 0.7111872146118722,
+      "indexedRenewalRate": 0.8216929514000644,
+      "gapPoints": 11.05057367881922,
+      "comparable": false,
+      "sourceException": "Evan authorized the earlier expiration snapshot for November NH renewals on December 2, 2026; local review only. June recorded expirations substitute for September; intervening renewal/expiration changes may alter cohort eligibility. NH/indexed classification uses the September golfer-detail snapshot and outcomes use December 2 Active-anywhere status."
+    }
+  ],
+  "latestCohort": {
+    "cohortMonth": "2026-10",
+    "reportMonth": "2026-12",
+    "eligibilitySnapshot": "2026-06",
+    "classificationSnapshot": "2026-09",
+    "eligible": 876,
+    "renewed": 623,
+    "notRenewed": 253,
+    "renewalRate": 0.7111872146118722,
+    "indexedRenewalRate": 0.8216929514000644,
+    "gapPoints": 11.05057367881922,
+    "comparable": false,
+    "sourceException": "Evan authorized the earlier expiration snapshot for November NH renewals on December 2, 2026; local review only. June recorded expirations substitute for September; intervening renewal/expiration changes may alter cohort eligibility. NH/indexed classification uses the September golfer-detail snapshot and outcomes use December 2 Active-anywhere status."
+  },
+  "cohortSize": 19520,
+  "averageAge": 44.669567801647275,
+  "medianAge": 44.0,
+  "missingAgeShare": 8.453496055035174,
+  "averageTenure": 11.511290761397644,
+  "medianTenure": 7,
+  "underYearShare": 62.82016401725679,
+  "femaleShare": 13.723813595553656,
+  "allFemaleShare": 6.206114126268666,
+  "nonRenewalRatio": 1.6197496826731286
+}

@@ -715,6 +715,241 @@
           "active": 1299
         }
       ]
+    },
+    {
+      "date": "2026-12-02",
+      "source": "gc_current_snapshot_2026-12-02.csv.csv",
+      "totalActive": 554672,
+      "associations": [
+        {
+          "name": "USGA/VSGA GC",
+          "active": 19067
+        },
+        {
+          "name": "USGA/Arizona GC",
+          "active": 14833
+        },
+        {
+          "name": "USGA/GSGA GC",
+          "active": 30420
+        },
+        {
+          "name": "USGA/Utah GC",
+          "active": 8586
+        },
+        {
+          "name": "USGA/NJ GC",
+          "active": 8659
+        },
+        {
+          "name": "USGA/Florida GC",
+          "active": 42885
+        },
+        {
+          "name": "USGA/Texas GC",
+          "active": 49388
+        },
+        {
+          "name": "USGA/MGA GC",
+          "active": 26677
+        },
+        {
+          "name": "USGA/Carolinas GC",
+          "active": 32052
+        },
+        {
+          "name": "USGA/Washington GC",
+          "active": 12264
+        },
+        {
+          "name": "USGA/GAP GC",
+          "active": 29279
+        },
+        {
+          "name": "USGA/SCGA GC",
+          "active": 19393
+        },
+        {
+          "name": "USGA/Idaho eClub GC",
+          "active": 4218
+        },
+        {
+          "name": "USGA/Minnesota GC",
+          "active": 10704
+        },
+        {
+          "name": "USGA/Colorado State GC",
+          "active": 16681
+        },
+        {
+          "name": "USGA/Nevada Golf GC",
+          "active": 4684
+        },
+        {
+          "name": "USGA/Central Links GC",
+          "active": 5460
+        },
+        {
+          "name": "USGA/Louisiana GC",
+          "active": 4797
+        },
+        {
+          "name": "USGA/Ohio GA GC",
+          "active": 6040
+        },
+        {
+          "name": "USGA/MetAmateur GC",
+          "active": 5962
+        },
+        {
+          "name": "USGA/Kentucky GC",
+          "active": 4473
+        },
+        {
+          "name": "USGA/Northern Ohio GC",
+          "active": 9139
+        },
+        {
+          "name": "USGA/Mass Golf GC",
+          "active": 22514
+        },
+        {
+          "name": "USGA/Tennessee GC",
+          "active": 11783
+        },
+        {
+          "name": "USGA/North Dakota GC",
+          "active": 3140
+        },
+        {
+          "name": "USGA/NCGA GC",
+          "active": 11076
+        },
+        {
+          "name": "USGA/Wisconsin GC",
+          "active": 8391
+        },
+        {
+          "name": "USGA/CSGA GC",
+          "active": 4584
+        },
+        {
+          "name": "USGA/RI GC",
+          "active": 2403
+        },
+        {
+          "name": "USGA/Sun Country GC",
+          "active": 2365
+        },
+        {
+          "name": "USGA/GAM GC",
+          "active": 16716
+        },
+        {
+          "name": "USGA/Oregon GC",
+          "active": 5781
+        },
+        {
+          "name": "USGA/Western Pennsylvania GC",
+          "active": 9334
+        },
+        {
+          "name": "USGA/Maine GC",
+          "active": 3305
+        },
+        {
+          "name": "USGA/Indiana GC",
+          "active": 7055
+        },
+        {
+          "name": "USGA/Vermont GC",
+          "active": 699
+        },
+        {
+          "name": "USGA/Hawaii GC",
+          "active": 1888
+        },
+        {
+          "name": "USGA/Chicago District GC",
+          "active": 18630
+        },
+        {
+          "name": "USGA/West Virginia GC",
+          "active": 969
+        },
+        {
+          "name": "USGA/Iowa GC",
+          "active": 4217
+        },
+        {
+          "name": "USGA/Oklahoma GC",
+          "active": 3271
+        },
+        {
+          "name": "USGA/Greater Cincinnati GC",
+          "active": 4198
+        },
+        {
+          "name": "USGA/Nebraska GC",
+          "active": 4146
+        },
+        {
+          "name": "USGA/NYSGA GC",
+          "active": 5617
+        },
+        {
+          "name": "USGA/NH Golf GC",
+          "active": 4171
+        },
+        {
+          "name": "USGA/MiamiValleyGolf GC",
+          "active": 902
+        },
+        {
+          "name": "USGA/Maryland-DC GC",
+          "active": 11944
+        },
+        {
+          "name": "USGA/Alaska GC",
+          "active": 608
+        },
+        {
+          "name": "USGA/Wyoming State GC",
+          "active": 1314
+        },
+        {
+          "name": "USGA/Alabama GC",
+          "active": 6352
+        },
+        {
+          "name": "USGA/ASGA GC",
+          "active": 2086
+        },
+        {
+          "name": "USGA/Mississippi GC",
+          "active": 1709
+        },
+        {
+          "name": "USGA/RDGA GC",
+          "active": 1546
+        },
+        {
+          "name": "USGA/South Dakota GC",
+          "active": 1465
+        },
+        {
+          "name": "USGA/Missouri GC",
+          "active": 1783
+        },
+        {
+          "name": "USGA/Montana GC",
+          "active": 2697
+        },
+        {
+          "name": "USGA/Puerto Rico GC",
+          "active": 352
+        }
+      ]
     }
   ]
 }

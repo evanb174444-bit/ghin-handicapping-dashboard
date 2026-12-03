@@ -1,0 +1,73 @@
+{
+  "refreshed": "2026-12-02",
+  "property": "331309674",
+  "exploration": "Get a Handicap - Overview_Eb",
+  "segment": "Get a Handicap",
+  "openFunnel": false,
+  "exports": [
+    {
+      "period": "20261101-20261130",
+      "values": [
+        34816,
+        15457,
+        7947,
+        5243,
+        4694,
+        4572,
+        3779
+      ],
+      "sampleFraction": 1,
+      "source": "data/raw/ga4/2026-12-02/getahandicap_funnel_20261101-20261130.csv",
+      "sha256": "ef7b7eb8d4785041e6f940efb7baa05770d96b6105c0b978c529dea4917c40a8"
+    },
+    {
+      "period": "20260101-20261130",
+      "values": [
+        1118383,
+        412264,
+        256078,
+        150701,
+        132037,
+        127988,
+        112880
+      ],
+      "sampleFraction": 0.069,
+      "source": "data/raw/ga4/2026-12-02/getahandicap_funnel_20260101-20261130.csv",
+      "sha256": "e9099c2016e4b52c93b925aedbd2c0dd3f957f6ce7d97b1e536d9ca13f1f66c2"
+    },
+    {
+      "period": "20251201-20261130",
+      "values": [
+        1147716,
+        426200,
+        263835,
+        154675,
+        135913,
+        131940,
+        116426
+      ],
+      "sampleFraction": 0.066,
+      "source": "data/raw/ga4/2026-12-02/getahandicap_funnel_20251201-20261130.csv",
+      "sha256": "10db293cab2a57b24a12d88c149b48f34e092f13a728c5637cb7978b2d4d2288"
+    }
+  ],
+  "traffic": {
+    "values": {
+      "sessions": 125457,
+      "bounceHomeSessions": 39596,
+      "bounceHomeEngaged": 39208,
+      "bouncePaymentSessions": 9422,
+      "bouncePaymentEngaged": 9279,
+      "paymentPageSessions": 9422,
+      "pricingSessions": 27196,
+      "profileSessions": 12939
+    },
+    "homeBounceRate": 0.9798969592888174,
+    "paymentBounceRate": 1.5177244746338303,
+    "source": "data/raw/ga4/2026-12-02/getahandicap_traffic_20261101-20261130.csv",
+    "sha256": "5ff4b43c469853898cdc410bd2639ea26a09f71e663322184305d09cea96da44",
+    "availableDataPercent": 100
+  },
+  "historyPreserved": true,
+  "published": false
+}
